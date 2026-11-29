@@ -2,11 +2,21 @@
 btop.log
 /btop/dots/btop.conf
 
+# fish: written by the tools themselves (OrbStack, broot, fzf's installer)
+/fish/completions/docker.fish
+/fish/completions/kubectl.fish
+/fish/completions/orbctl.fish
+/fish/functions/br.fish
+/fish/functions/fzf_key_bindings.fish
+
 # halloy
 /halloy/dots/history/
 /halloy/dots/halloy.log
 /halloy/dots/window.json
 /halloy/dots/dashboard.json.gz
+
+# hammerspoon: init.lua loads spoons from ~/src/Spoons/Spoons
+/hammerspoon/dots/Spoons
 
 # nushell
 /nushell/dots/history.txt
@@ -17,6 +27,9 @@ lazy-lock.json
 
 # ruby
 .ruby-lsp
+
+# systemd: created by `systemctl --user enable`
+/systemd/user/*.target.wants/
 
 # zsh
 .zcompdump
