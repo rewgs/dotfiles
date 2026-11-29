@@ -33,7 +33,7 @@ Environment: `POLKA_BINDIR` (default `~/.local/bin`), `POLKA_REPO` (default the 
 
 Each method is one file in [`install/methods/`](./install/methods). All of them need `git`; the build ones also need `go` and `make`.
 
-**The polka repo is private**, so every method needs your GitHub access. These dotfiles get it through an SSH key plus git's `url.git@github.com:.insteadOf https://github.com/` rewrite, which turns the submodule's HTTPS URL into SSH. On a machine without both, fetching polka fails with an authentication error. `go-install` also tells Go the module is private (`GOPRIVATE`), so Go fetches it with git instead of through the public module proxy, which can't see it.
+Polka's repo is public, so no GitHub credentials are needed. `go-install` tries Go's public module proxy first; if that can't provide the commit yet (the proxy can lag a few minutes behind a push), it fetches straight from GitHub instead.
 
 | Method | How |
 | --- | --- |
