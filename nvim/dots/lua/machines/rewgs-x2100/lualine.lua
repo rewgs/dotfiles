@@ -7,14 +7,15 @@ return {
 
 		lualine.setup({
 			options = {
-				theme = "gruvbox-material",
+				-- Follows the active colorscheme (see core/theme.lua).
+				theme = "auto",
 			},
 			sections = {
 				lualine_x = {
 					{
 						lazy_status.updates,
 						cond = lazy_status.has_updates, -- only shows if Lazy has pending updates
-						color = { fg = "#abb2bf" },
+						color = "Comment",
 					},
 					{
 						"encoding",

@@ -1,9 +1,20 @@
-@import url("/home/rewgs/.config/waybar/themes/gruvbox-material/dark/base.css");
-@import url("/home/rewgs/.config/waybar/themes/gruvbox-material/dark/hard.css");
+/*
+ * Theme: pointers managed by `polka theme` (see ../../dot.json). Each is a
+ * gitignored symlink to a theme file in this repo, or to an empty file when that
+ * layer has no file. Later imports win.
+ *   base:   the theme itself (../common/themes/<theme>.css)
+ *   common: tweaks shared by every host (../common/themes/overrides/<theme>.css)
+ *   host:   tweaks for this host only (./themes/overrides/<theme>.css)
+ *
+ * Rules below use only the named colors those files define (@bg, @fg, @cpu...).
+ */
+@import url("current-theme/base.css");
+@import url("current-theme/common.css");
+@import url("current-theme/host.css");
 
 * {
     /* background-color: rgba(40, 44, 52, 1); */
-    background-color: @bg0;
+    background-color: @bg;
 
     border: none;
     border-radius: 0;
@@ -14,7 +25,7 @@
 
 window#waybar {
     /* color: rgba(178, 183, 193, 0.8); */
-    color: @fg0;
+    color: @fg;
 
     transition-property: background-color;
     transition-duration: 0.5s;
@@ -36,17 +47,17 @@ button:hover {
 
 #workspaces button.active {
     /* color: rgba(178, 183, 193, 1); */
-    color: @fg0;
+    color: @fg;
 }
 
 #workspaces button:hover {
     /* color: rgba(178, 183, 193, 1); */
-    color: @fg0;
+    color: @fg;
 }
 
 #workspaces button {
     /* color: rgba(178, 183, 193, 0.3); */
-    color: @bg5;
+    color: @inactive;
     padding: 0 0px;
 }
 
@@ -92,7 +103,7 @@ button:hover {
     /* onedark grey */
     /* color: #B2B7C1; */
     /* color: rgba(178, 183, 193, 0.7); */
-    color: @fg0;
+    color: @clock;
 }
 
 /* @keyframes blink { */
@@ -103,7 +114,7 @@ button:hover {
 /* } */
 
 #battery {
-    color: @aqua;
+    color: @battery;
 }
 
 #battery.warning:not(.charging) {
@@ -115,23 +126,23 @@ button:hover {
 }
 
 #cpu {
-    color: @aqua;
+    color: @cpu;
 }
 
 #memory {
-    color: @purple;
+    color: @memory;
 }
 
 #disk {
-    color: @blue;
+    color: @disk;
 }
 
 #backlight {
-    color: @fg0;
+    color: @backlight;
 }
 
 #network {
-    color: @purple;
+    color: @network;
 }
 
 #network.disconnected {
@@ -139,12 +150,12 @@ button:hover {
 }
 
 #pulseaudio {
-    color: @blue;
+    color: @audio;
 }
 
 #pulseaudio.muted {
     background-color: transparent;
-    color: @blue;
+    color: @audio;
 }
 
 /* #wireplumber { */

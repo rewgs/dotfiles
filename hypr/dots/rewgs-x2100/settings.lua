@@ -1,7 +1,3 @@
-local theme = require("common.themes.gruvbox-material")
-local bg = theme.configurations.dark.palettes.hard
-local fg = theme.configurations.dark.global.foregrounds.material
-
 hl.config({
 	ecosystem = {
 		no_update_news = true,
@@ -18,11 +14,6 @@ hl.config({
 		gaps_out = 7,
 		border_size = 2,
 
-		col = {
-			active_border = theme.rgb(fg.blue),
-			inactive_border = theme.rgba("#000000", 0),
-		},
-
 		layout = "dwindle",
 		-- layout = "master",
 	},
@@ -33,11 +24,6 @@ hl.config({
 		auto_group = false,
 		insert_after_current = true,
 		focus_removed_window = true,
-
-		col = {
-			border_active = theme.rgb(fg.blue),
-			border_inactive = theme.rgba("#000000", 0),
-		},
 
 		groupbar = {
 			enabled = true,
@@ -58,26 +44,21 @@ hl.config({
 
 			render_titles = true,
 
-			col = {
-				active = theme.rgb(bg.bg3),
-				inactive = theme.rgb(bg.bg1),
-			},
-
 			font_weight_active = "bold",
 			font_weight_inactive = "normal",
-
-			text_color = theme.rgb(fg.fg0),
-			text_color_inactive = theme.rgb(fg.fg1),
 		},
 	},
 })
 
 hl.config({
 	misc = {
-		background_color = theme.rgb(bg.bg0),
-		-- background_color = theme.rgb(bg.bg1),
+		-- background_color: see themes/overrides/
 
 		disable_hyprland_logo = true,
 		disable_splash_rendering = true,
 	},
 })
+
+-- Colors come from the theme layers chosen with `polka theme`; see
+-- common/theme.lua. Kept last so the theme wins over anything above.
+require("common.theme")

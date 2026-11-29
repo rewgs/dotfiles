@@ -30,7 +30,6 @@ gtk-wide-tabs = false
 # misc
 #==============================================================================
 shell-integration = zsh
-theme = One Half Dark
 resize-overlay = never
 
 
@@ -64,3 +63,16 @@ keybind = alt+shift+l=resize_split:right,50
 # misc
 keybind = alt+i=inspector:toggle
 # keybind = alt+o=toggle_tab_overview # not working
+
+#==============================================================================
+# theme
+#==============================================================================
+# Pointers managed by `polka theme` (see ../../dot.json). Each is a symlink to a
+# theme file in this repo, or to an empty file when that layer has no file.
+# config-file entries load after this file, in order, so later layers win.
+#   base:   the theme itself (../common/themes/<theme>)
+#   common: tweaks shared by every host (../common/themes/overrides/<theme>)
+#   host:   tweaks for this host only (./themes/overrides/<theme>)
+config-file = ?~/.local/state/polka/theme/ghostty/base
+config-file = ?~/.local/state/polka/theme/ghostty/common
+config-file = ?~/.local/state/polka/theme/ghostty/host

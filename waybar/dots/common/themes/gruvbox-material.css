@@ -11,6 +11,8 @@
 @define-color blue      #7daea3;
 @define-color magenta   #d3869b;
 @define-color cyan      #89b482;
+@define-color orange    #e78a4e;
+@define-color inactive  #504945; /* e.g. unfocused workspaces */
 
 /* Per-module colors. Overrides can change any one of these on its own. */
 @define-color clock     @fg;

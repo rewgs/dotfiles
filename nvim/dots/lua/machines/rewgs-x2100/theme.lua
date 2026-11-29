@@ -1,14 +1,6 @@
+-- Both colorschemes are installed; core/theme.lua picks one at startup from the
+-- layers `polka theme` points at. lazy.nvim loads each on first use.
 return {
-	"sainnhe/gruvbox-material",
-	lazy = false,
-	priority = 1000, -- ensures that this plugin is loaded before any others
-	config = function()
-		vim.g.gruvbox_material_enable_italic = 0
-		vim.g.gruvbox_material_disable_italic_comment = 1
-		vim.g.gruvbox_material_transparent_background = 2
-		vim.g.gruvbox_material_dim_inactive_windows = 1
-		vim.g.gruvbox_material_ui_contrast = "high"
-
-		vim.cmd.colorscheme("gruvbox-material")
-	end,
+	{ "olimorris/onedarkpro.nvim", lazy = true },
+	{ "sainnhe/gruvbox-material", lazy = true },
 }

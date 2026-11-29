@@ -1,0 +1,4 @@
+/* Tweaks to gruvbox-material on this host (previously in ../../style.css). */
+
+@define-color battery @cyan; /* aqua */
+@define-color cpu     @cyan; /* aqua */
