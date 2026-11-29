@@ -124,6 +124,7 @@ Only track a symlink if it's relative, stays inside this repo, and is the same o
 
 ## TODO:
 
+- Rename all `dots` directories to `config`, and fix any paths/scripts/etc, as well as `polka`.
 - **Theme the MacBook (`rewgs-2021-macbook-air`).** Roll out the theme layers for kitty, ghostty, wezterm, tmux, btop, and neovim, as on the Linux hosts. Also add the three apps that only run there:
     - **iTerm2:** a dynamic profile (`~/Library/Application Support/iTerm2/DynamicProfiles/`), generated from the `.itermcolors` files in [`iTerm`](./iTerm). The tweaks would go in a child profile ("Dynamic Profile Parent Name"). iTerm reloads dynamic profiles on its own.
     - **halloy:** TOML can't repeat keys, so it would use polka's `copy` strategy (the last layer that exists wins outright), plus a Gruvbox Material theme from the Halloy theme gallery.
