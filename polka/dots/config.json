@@ -1,0 +1,7 @@
+{
+    "dotfiles": "~/dotfiles",
+    "themes": [
+        { "name": "onedark" },
+        { "name": "gruvbox-material", "fallback": "gruvbox" }
+    ]
+}

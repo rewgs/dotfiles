@@ -1,0 +1,6 @@
+{
+    "name": "polka",
+    "scripts": {
+        "setup": "setup.sh"
+    }
+}

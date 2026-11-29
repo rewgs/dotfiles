@@ -6,7 +6,7 @@ Each application follows a similar structure:
 
 ```
 dotfiles
-├── polka.json      -> Settings for polka that apply across apps (e.g. theme fallbacks).
+├── polka           -> polka's own config, a dot like any other (linked to ~/.config/polka).
 └── app
     ├── dots        -> The app's actual dotfiles/config files/etc.
     ├── dot.json    -> Describes the app for polka: where its per-host configs live, its theme files, etc.
@@ -89,8 +89,8 @@ Apps that aren't installed, or that don't have the requested theme, are skipped.
 ### Adding to it
 
 - **A tweak** (one color, in one part of one app): add the override file at the layer path above, containing only the keys you're changing, in the app's own syntax. Then `polka theme apply`.
-- **A new theme**: add a `base` file for it to each app, add the theme's name to the `themes` list in each app's `dot.json`, then `polka theme set <name>`.
-- **A theme an app doesn't have**: [`polka.json`](./polka.json) maps a theme to a fallback. For example, tmux has no gruvbox-material theme, so `gruvbox-material` falls back to `gruvbox` there. `polka theme list` shows this as `tmux via gruvbox`.
+- **A new theme**: add it to the `themes` list in [`polka/dots/config.json`](./polka/dots/config.json), add a `base` file for it to each app that should have it (apps without one are left alone), then `polka theme set <name>`.
+- **A theme an app doesn't have**: a theme in [`polka/dots/config.json`](./polka/dots/config.json) can name a fallback. For example, tmux has no gruvbox-material theme, so `gruvbox-material` falls back to `gruvbox` there. `polka theme list` shows this as `tmux via gruvbox`.
 - **A new themable app**: give it a `theme` section in its `dot.json` (copy a similar app's) and make its config include the pointers.
 
 ### Hosts
@@ -102,7 +102,7 @@ Apps that aren't installed, or that don't have the requested theme, are skipped.
 | `rewgs-x2100`            | Done; not yet tested on the machine.                                                |
 | `rewgs-2021-macbook-air` | Not started (see TODO).                                                             |
 
-**On a host for the first time:** run `polka theme set <theme>` once to create the pointers, then restart nvim sessions (sessions that were already open don't know about the new colorscheme plugin). If a host has no config of its own for an app, polka asks which host's config to use instead (as-is or as a copy) and remembers the answer in `~/.local/state/polka/hosts.json`.
+**On a host for the first time:** run [`polka/setup.sh`](./polka/setup.sh) to link polka's config into place, then `polka theme set <theme>` once to create the pointers, then restart nvim sessions (sessions that were already open don't know about the new colorscheme plugin). If a host has no config of its own for an app, polka asks which host's config to use instead (as-is or as a copy) and remembers the answer in `~/.local/state/polka/hosts.json`.
 
 ### Known quirks
 
