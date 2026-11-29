@@ -21,6 +21,20 @@ for fifo in "$fifo_dir"/weechat_fifo_*; do
     sent=true
 done
 
+# WeeChat needs a UTF-8 locale to save its config intact: without one (e.g. when polka runs
+# from an app launcher with a bare environment), characters like the "│" in
+# weechat.look.prefix_suffix get saved as "?".
+utf8_locale() {
+    case "${LC_ALL:-${LC_CTYPE:-${LANG:-}}}" in
+    *[Uu][Tt][Ff]-8* | *[Uu][Tt][Ff]8*) return 0 ;;
+    *) return 1 ;;
+    esac
+}
+
 if ! $sent && command -v weechat-headless > /dev/null 2>&1; then
-    weechat-headless -a --dir "$config_dir" -r "/theme apply $name;/save;/quit" > /dev/null 2>&1
+    if utf8_locale; then
+        weechat-headless -a --dir "$config_dir" -r "/theme apply $name;/save;/quit" > /dev/null 2>&1
+    else
+        LC_ALL=C.UTF-8 weechat-headless -a --dir "$config_dir" -r "/theme apply $name;/save;/quit" > /dev/null 2>&1
+    fi
 fi
