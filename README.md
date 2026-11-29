@@ -123,6 +123,11 @@ Only track a symlink if it's relative, stays inside this repo, and is the same o
         - **fish completions/functions** from OrbStack, broot, and fzf (`fish/completions/{docker,kubectl,orbctl}.fish`, `fish/functions/{br,fzf_key_bindings}.fish`). They come back when each tool reinstalls them: OrbStack on launch, `broot --install`, and fzf's install script.
         - **`hammerspoon/dots/Spoons`** (a link to `~/src/Spoons/Spoons`). It was judged redundant because `init.lua` already adds `~/src/Spoons/Spoons` to `package.path`, but that was based on a comment in `hammerspoon/setup.sh` and never tested on the Mac. Check that the spoons still load (e.g. window halves/thirds). If they don't, recreate the link: `ln -s ~/src/Spoons/Spoons ~/dotfiles/hammerspoon/dots/Spoons`.
 - `rewgs-x2100`: `tmux/dots/rewgs-x2100/tpm.conf` declares `set -g @plugins 'fmount/tmux-layout'` (plural `@plugins`), so TPM probably never loads that plugin. Fix it if the plugin is wanted.
+- **Undecided: switching themes from fuzzel with `the<TAB>gr<ENTER>`.**
+    - **Today:** `the<ENTER>gr<ENTER>` works once the `theme` entry is fuzzel's top result for "the". Inside the theme menu, `gr<TAB>` already works.
+    - **Why Tab doesn't open the menu:** fuzzel's Tab (`execute-or-next`) only runs an entry when exactly one matches. With `match-mode=fuzzy` (typo-tolerant), "the" matches dozens of apps, so Tab just moves down the list.
+    - **The fix, if wanted:** make Tab run the top match in every host's fuzzel config: `[key-bindings]` `execute=Return KP_Enter Control+y Tab` and `execute-or-next=none`. The cost is that Tab stops moving down the list (Down and Ctrl+n still do).
+    - **Related:** the launcher-settings ideas in polka's README (Roadmap → "Undecided: launcher settings").
 - Share environment variables, aliases, etc between shells. Sources:
     - https://unix.stackexchange.com/questions/3428/share-aliases-and-path-setting-between-zsh-and-bash
     - https://stackoverflow.com/questions/34565843/how-can-zsh-and-normal-shell-share-environment-variables-and-aliases-without-cop
