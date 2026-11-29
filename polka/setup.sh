@@ -1,8 +1,14 @@
 #!/bin/bash
 #
-# Sets up polka's config: symlinks dots/ to ~/.config/polka (or $XDG_CONFIG_HOME/polka).
+# Sets up polka:
+# 1. Symlinks dots/ (polka's config) to ~/.config/polka (or $XDG_CONFIG_HOME/polka).
+# 2. Makes sure polka itself is installed, at the version these dotfiles pin; see
+#    install/install.sh for how, and its options (--method, --ref, --reinstall, --check), which
+#    this passes along.
 #
-# Run with -n/--dry-run flag to show what will happen and not actually execute.
+# Options:
+#   -n, --dry-run   show what will happen and not actually execute.
+#   --no-install    only link the config.
 
 run() {
     if $DRY_RUN; then
@@ -36,10 +42,15 @@ main() {
 }
 
 DRY_RUN=false
+INSTALL=true
+INSTALL_ARGS=()
 
-while [[ "$1" == -* ]]; do
+while [[ $# -gt 0 ]]; do
     case "$1" in
-    -n | --dry-run) DRY_RUN=true ;;
+    -n | --dry-run) DRY_RUN=true; INSTALL_ARGS+=("$1") ;;
+    --no-install) INSTALL=false ;;
+    --method | --ref) INSTALL_ARGS+=("$1" "$2"); shift ;;
+    *) INSTALL_ARGS+=("$1") ;;
     esac
     shift
 done
@@ -47,3 +58,7 @@ done
 $DRY_RUN && echo "NOTE: This is a dry-run. No changes will be made."
 
 main
+
+if $INSTALL; then
+    "$(dirname "$(realpath "${BASH_SOURCE[0]}")")/install/install.sh" ${INSTALL_ARGS[@]+"${INSTALL_ARGS[@]}"}
+fi
