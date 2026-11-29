@@ -1,5 +1,6 @@
 {
     "name": "waybar",
+    "hosts": "dots",
     "scripts": {
         "setup": "setup.sh"
     },

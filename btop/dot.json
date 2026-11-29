@@ -1,5 +1,6 @@
 {
     "name": "btop",
+    "hosts": "dots",
     "scripts": {
         "setup": "setup.sh"
     },

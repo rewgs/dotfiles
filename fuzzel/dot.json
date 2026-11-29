@@ -1,5 +1,6 @@
 {
     "name": "fuzzel",
+    "hosts": "dots",
     "scripts": {
         "setup": "setup.sh"
     },

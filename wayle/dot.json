@@ -1,5 +1,6 @@
 {
     "name": "wayle",
+    "hosts": "dots",
     "scripts": {
         "setup": "setup.sh"
     },

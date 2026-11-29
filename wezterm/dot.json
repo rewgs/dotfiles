@@ -1,5 +1,6 @@
 {
     "name": "wezterm",
+    "hosts": "dots",
     "scripts": {
         "setup": "setup.sh"
     },

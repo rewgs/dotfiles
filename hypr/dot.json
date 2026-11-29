@@ -1,6 +1,7 @@
 {
     "name": "hyprland",
     "exe": "Hyprland",
+    "hosts": "dots",
     "scripts": {
         "setup": "setup.sh"
     },

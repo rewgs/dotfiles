@@ -1,6 +1,7 @@
 {
     "name": "neovim",
     "exe": "nvim",
+    "hosts": "dots/lua/machines",
     "scripts": {
         "setup": {
             "darwin": "setup.sh",

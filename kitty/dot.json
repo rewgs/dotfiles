@@ -1,5 +1,6 @@
 {
     "name": "kitty",
+    "hosts": "dots",
     "scripts": {
         "setup": "setup.sh"
     },
@@ -12,6 +13,6 @@
             "host": "dots/{host}/themes/overrides/{theme}.conf"
         },
         "target": "~/.local/state/polka/theme/kitty",
-        "reload": "pkill -USR1 -x kitty"
+        "reload": "pkill -USR1 -x kitty; true"
     }
 }
