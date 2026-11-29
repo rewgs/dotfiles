@@ -104,7 +104,7 @@ Apps that aren't installed, or that don't have the requested theme, are skipped.
 
 ### Known quirks
 
-- **weechat** has no include mechanism, and it saves its config into the tracked `weechat/dots/*.conf` files. Switching themes therefore shows up as changes to those files.
+- **weechat** has no include mechanism, and it saves its config into the tracked `weechat/dots/*.conf` files. Switching themes therefore shows up as changes to those files. The committed values are onedark's, so on other themes they show as modified; don't commit those lines. See [`weechat/README.md`](./weechat/README.md#quirk-theme-switches-change-tracked-files) for which settings and how to commit around them.
 - **tmux servers that ran the old onedark plugin** keep its legacy `status-bg`/`status-fg` options until they exit. The theme files reset both, so the first switch cleans them up.
 
 ## Symlinks in git
