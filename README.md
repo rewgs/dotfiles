@@ -52,6 +52,8 @@ polka theme set onedark -n          # dry run: show what would change
 polka theme set onedark --only kitty,tmux
 ```
 
+Or from fuzzel: type `theme`, press enter, and pick a theme from the menu (or `toggle`). Polka's `make install` adds that launcher entry.
+
 Themes: `onedark` and `gruvbox-material` (dark, hard contrast, material foreground). Running apps pick up the change live; see the table below for the exceptions.
 
 ### How it works
