@@ -1,10 +1,11 @@
 {
     "name": "tmux",
+    "hosts": "dots",
     "scripts": {
         "setup": "setup.sh"
     },
     "theme": {
-        "themes": ["onedark", "gruvbox-material"],
+        "themes": ["onedark", "gruvbox"],
         "strategy": "link",
         "layers": {
             "base": "dots/common/themes/{theme}.conf",
@@ -12,6 +13,6 @@
             "host": "dots/{host}/themes/overrides/{theme}.conf"
         },
         "target": "~/.local/state/polka/theme/tmux",
-        "reload": "tmux source-file -q ~/.local/state/polka/theme/tmux/base.conf ~/.local/state/polka/theme/tmux/common.conf ~/.local/state/polka/theme/tmux/host.conf"
+        "reload": "if tmux ls >/dev/null 2>&1; then tmux source-file ~/.config/tmux/tmux.conf; fi"
     }
 }
