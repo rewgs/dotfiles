@@ -8,6 +8,10 @@ method_check() {
 }
 
 method_install() {
-    local commit="$1"
-    run env GOBIN="${POLKA_BINDIR}" go install "github.com/rewgs/polka/cmd/polka@${commit}"
+    local commit="$1" private
+    # The polka repo is private, so Go must fetch it with git directly (using your GitHub
+    # credentials, e.g. an SSH key via `url.git@github.com:.insteadOf https://github.com/`)
+    # instead of through the public module proxy and checksum database, which can't see it.
+    private="github.com/rewgs/polka${GOPRIVATE:+,${GOPRIVATE}}"
+    run env GOBIN="${POLKA_BINDIR}" GOPRIVATE="${private}" go install "github.com/rewgs/polka/cmd/polka@${commit}"
 }
