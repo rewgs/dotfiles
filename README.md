@@ -102,17 +102,16 @@ Apps that aren't installed, or that don't have the requested theme, are skipped.
 | `rewgs-x2100`            | Done; not yet tested on the machine.                                                |
 | `rewgs-2021-macbook-air` | Not started (see TODO).                                                             |
 
-**Setting up a host** (first time, or after pulling a change to polka's config format). The dotfiles and polka have to be updated together: newer `dot.json` files are rejected by older polka builds, and newer polka needs the `polka` dot's config.
+**Setting up a host** (first time, or after pulling a change to polka's config format). These dotfiles pin the polka version they need (the [`polka/src`](./polka) submodule), and setup installs it:
 
-1. Pull these dotfiles and [polka](https://github.com/rewgs/polka).
-2. In polka: `make install`. This installs the binary and the `theme` launcher entry.
-3. Run [`polka/setup.sh`](./polka/setup.sh), which links polka's config to `~/.config/polka`.
-4. Run `polka theme set <theme>` the first time on a host; `polka theme apply` after that.
-5. Restart any open nvim sessions. Sessions started before the theme setup don't know about the new colorscheme plugin.
+1. Pull these dotfiles.
+2. Run [`polka/setup.sh`](./polka/setup.sh). It links polka's config to `~/.config/polka`, then installs polka at the pinned version if it isn't installed. Polka already installed at another version is left alone; add `--reinstall` to replace it. This needs `git`, `go`, and `make`. See [`polka/README.md`](./polka/README.md) for the install methods.
+3. Run `polka theme set <theme>` the first time on a host; `polka theme apply` after that.
+4. Restart any open nvim sessions. Sessions started before the theme setup don't know about the new colorscheme plugin.
 
 If a host has no config of its own for an app, polka asks which host's config to use instead (as-is or as a copy). It remembers the answer in `~/.local/state/polka/hosts.json`.
 
-**Still to do:** `rewgs-arch` and `rewgs-x2100` need all five steps; nothing has been run there yet. `rewgs-2021-macbook-air` comes after its rollout (see TODO).
+**Still to do:** `rewgs-arch` and `rewgs-x2100` need all four steps; nothing has been run there yet. `rewgs-2021-macbook-air` comes after its rollout (see TODO).
 
 ### Known quirks
 
