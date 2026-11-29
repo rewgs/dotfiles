@@ -1,8 +1,3 @@
-local theme = require("common.themes.atom-one")
-local p = theme.override(theme.configurations.dark.palettes.default, {
-	groupbar_active_bg = "#404452",
-})
-
 hl.config({
 	ecosystem = {
 		no_update_news = true,
@@ -15,11 +10,6 @@ hl.config({
 		gaps_out = 10,
 		border_size = 3,
 
-		col = {
-			active_border = theme.rgb(p.blue),
-			inactive_border = theme.rgba("#000000", 0),
-		},
-
 		layout = "dwindle",
 		-- layout = "master",
 	},
@@ -30,11 +20,6 @@ hl.config({
 		auto_group = false,
 		insert_after_current = true,
 		focus_removed_window = true,
-
-		col = {
-			border_active = theme.rgb(p.blue),
-			border_inactive = theme.rgba("#000000", 0),
-		},
 
 		groupbar = {
 			enabled = true,
@@ -55,16 +40,8 @@ hl.config({
 
 			render_titles = true,
 
-			col = {
-				active = theme.rgba(p.groupbar_active_bg, 0),
-				inactive = theme.rgba(p.bg_d, 0),
-			},
-
 			font_weight_active = "bold",
 			font_weight_inactive = "normal",
-
-			text_color = theme.rgb(p.blue),
-			text_color_inactive = theme.rgb(p.fg),
 		},
 	},
 })
@@ -84,3 +61,7 @@ hl.config({
 		allow_workspace_cycles = true,
 	},
 })
+
+-- Colors come from the theme layers chosen with `polka theme`; see
+-- common/theme.lua. Kept last so the theme wins over anything above.
+require("common.theme")

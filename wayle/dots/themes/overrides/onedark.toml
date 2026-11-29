@@ -1,4 +1,4 @@
-# Tweaks to onedark on this host (previously baked into ../../../themes/onedark.toml).
+# Tweaks to onedark shared by every host.
 
 [styling.palette]
 bg = "#21252b"       # darker than onedark's #282c34
