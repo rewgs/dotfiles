@@ -1,0 +1,23 @@
+/* onedark */
+/* https://github.com/joshdick/onedark.vim */
+/* Named colors used by style.css. Later theme layers can redefine any of them. */
+
+@define-color bg        #282c34;
+@define-color fg        #abb2bf;
+@define-color fg_muted  #5c6370;
+@define-color green     #98c379;
+@define-color yellow    #e5c07b;
+@define-color red       #e06c75;
+@define-color blue      #61afef;
+@define-color magenta   #c678dd;
+@define-color cyan      #56b6c2;
+
+/* Per-module colors. Overrides can change any one of these on its own. */
+@define-color clock     @fg;
+@define-color battery   @green;
+@define-color cpu       @green;
+@define-color memory    @magenta;
+@define-color disk      @blue;
+@define-color backlight @fg;
+@define-color network   @magenta;
+@define-color audio     @blue;

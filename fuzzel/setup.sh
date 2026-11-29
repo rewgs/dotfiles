@@ -2,8 +2,6 @@
 #
 # Finds the subdirectory in dots that matches the current machine's $HOSTNAME; if not found, prompts the user which machine's config to use, with an option to copy it and create a new config for the current machine. Symlinks the (sub)directory containing fuzzel.ini to ~/.config/fuzzel.
 #
-# Note that some machines contain multiple configs for different situations (e.g. rewgs-x1c11's "docked" and "laptop" -- these use different font sizes/etc for if using the built-in laptop display or a larger external display; kanshi changes which config is used depending on the display state, but the "laptop" option is always selected by this script).
-#
 # Run with -n/--dry-run flag to show what will happen and not actually execute.
 
 run() {
@@ -79,12 +77,7 @@ main() {
         fi
     fi
 
-    local src
-    if [[ -d "${host_dir}/laptop" ]]; then
-        src="${host_dir}/laptop"
-    else
-        src="${host_dir}"
-    fi
+    local src="${host_dir}"
 
     local dst="${HOME}/.config/fuzzel"
 

@@ -1,0 +1,8 @@
+# Tweaks to onedark on this host (previously baked into ../../../themes/onedark.toml).
+
+[styling.palette]
+bg = "#21252b"       # darker than onedark's #282c34
+surface = "#282c34"  # onedark's bg
+elevated = "#3e4451"
+primary = "#79b3e2"  # onedark "blue pale oled"
+blue = "#79b3e2"     # onedark "blue pale oled"

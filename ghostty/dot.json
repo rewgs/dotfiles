@@ -1,0 +1,17 @@
+{
+    "name": "ghostty",
+    "scripts": {
+        "setup": "setup.sh"
+    },
+    "theme": {
+        "themes": ["onedark", "gruvbox-material"],
+        "strategy": "link",
+        "layers": {
+            "base": "dots/common/themes/{theme}",
+            "common": "dots/common/themes/overrides/{theme}",
+            "host": "dots/{host}/themes/overrides/{theme}"
+        },
+        "target": "~/.local/state/polka/theme/ghostty",
+        "reload": "pkill -USR2 -x ghostty"
+    }
+}

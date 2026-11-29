@@ -1,0 +1,17 @@
+{
+    "name": "tmux",
+    "scripts": {
+        "setup": "setup.sh"
+    },
+    "theme": {
+        "themes": ["onedark", "gruvbox-material"],
+        "strategy": "link",
+        "layers": {
+            "base": "dots/common/themes/{theme}.conf",
+            "common": "dots/common/themes/overrides/{theme}.conf",
+            "host": "dots/{host}/themes/overrides/{theme}.conf"
+        },
+        "target": "~/.local/state/polka/theme/tmux",
+        "reload": "tmux source-file -q ~/.local/state/polka/theme/tmux/base.conf ~/.local/state/polka/theme/tmux/common.conf ~/.local/state/polka/theme/tmux/host.conf"
+    }
+}

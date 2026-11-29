@@ -1,0 +1,23 @@
+/* gruvbox-material (dark, hard contrast, material foreground) */
+/* https://github.com/sainnhe/gruvbox-material */
+/* Named colors used by style.css. Later theme layers can redefine any of them. */
+
+@define-color bg        #1d2021;
+@define-color fg        #d4be98;
+@define-color fg_muted  #928374;
+@define-color green     #a9b665;
+@define-color yellow    #d8a657;
+@define-color red       #ea6962;
+@define-color blue      #7daea3;
+@define-color magenta   #d3869b;
+@define-color cyan      #89b482;
+
+/* Per-module colors. Overrides can change any one of these on its own. */
+@define-color clock     @fg;
+@define-color battery   @green;
+@define-color cpu       @green;
+@define-color memory    @magenta;
+@define-color disk      @blue;
+@define-color backlight @fg;
+@define-color network   @magenta;
+@define-color audio     @blue;

@@ -1,0 +1,20 @@
+###########################################################
+# gruvbox-material (dark, hard contrast, material foreground)
+# https://github.com/sainnhe/gruvbox-material
+###########################################################
+
+[styling]
+theme-provider = "wayle"
+
+[styling.palette]
+bg = "#1d2021"       # bg0
+surface = "#282828"  # bg1
+elevated = "#3c3836" # bg3
+fg = "#d4be98"       # fg0
+fg-muted = "#928374" # grey1
+primary = "#7daea3"  # blue
+red = "#ea6962"
+yellow = "#d8a657"
+green = "#a9b665"
+teal = "#89b482"     # aqua
+blue = "#7daea3"

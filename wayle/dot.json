@@ -1,0 +1,16 @@
+{
+    "name": "wayle",
+    "scripts": {
+        "setup": "setup.sh"
+    },
+    "theme": {
+        "themes": ["onedark", "gruvbox-material"],
+        "strategy": "link",
+        "layers": {
+            "base": "dots/themes/{theme}.toml",
+            "common": "dots/themes/overrides/{theme}.toml",
+            "host": "dots/{host}/themes/overrides/{theme}.toml"
+        },
+        "target": "dots/{host}/current-theme"
+    }
+}

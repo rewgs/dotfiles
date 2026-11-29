@@ -1,7 +1,15 @@
 # Wayle configuration file
 
+# Theme pointers managed by `polka theme` (see ../../dot.json). Each is a
+# gitignored symlink to a theme file in this repo, or to an empty file when that
+# layer has no file. Later imports win; values in this file beat all of them.
+#   base:   the theme itself (../themes/<theme>.toml)
+#   common: tweaks shared by every host (../themes/overrides/<theme>.toml)
+#   host:   tweaks for this host only (./themes/overrides/<theme>.toml)
 imports = [
-    "theme.toml"
+    "current-theme/base.toml",
+    "current-theme/common.toml",
+    "current-theme/host.toml",
 ]
 
 [general]

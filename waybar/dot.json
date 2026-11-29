@@ -1,0 +1,17 @@
+{
+    "name": "waybar",
+    "scripts": {
+        "setup": "setup.sh"
+    },
+    "theme": {
+        "themes": ["onedark", "gruvbox-material"],
+        "strategy": "link",
+        "layers": {
+            "base": "dots/common/themes/{theme}.css",
+            "common": "dots/common/themes/overrides/{theme}.css",
+            "host": "dots/{host}/themes/overrides/{theme}.css"
+        },
+        "target": "dots/{host}/current-theme",
+        "reload": "pkill -USR2 -x waybar; true"
+    }
+}

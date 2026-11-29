@@ -1,0 +1,16 @@
+{
+    "name": "fuzzel",
+    "scripts": {
+        "setup": "setup.sh"
+    },
+    "theme": {
+        "themes": ["onedark", "gruvbox-material"],
+        "strategy": "link",
+        "layers": {
+            "base": "dots/common/themes/{theme}.ini",
+            "common": "dots/common/themes/overrides/{theme}.ini",
+            "host": "dots/{host}/themes/overrides/{theme}.ini"
+        },
+        "target": "~/.local/state/polka/theme/fuzzel"
+    }
+}

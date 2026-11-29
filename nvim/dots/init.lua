@@ -14,6 +14,10 @@
 require("core")
 require("plugins.lazy")
 
+-- Applies the theme chosen with `polka theme`. No-op on hosts without theme
+-- pointers, whose machines/<host>/theme.lua sets the colorscheme instead.
+require("core.theme").apply()
+
 -- Uses clang and zig on Windows
 if vim.loop.os_uname().version:match("Windows") then
     require('nvim-treesitter.install').compilers = { 'clang', 'zig' }

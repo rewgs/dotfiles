@@ -4,9 +4,6 @@
 # prompts the user which machine's config to use, with an option to copy it and create a new
 # config for the current machine. Symlinks the matching directory to ~/.config/waybar.
 #
-# Note that some machines contain multiple configs for different situations (e.g. rewgs-x1c11's
-# "docked" and "laptop"); the "laptop" option is always selected by this script.
-#
 # Run with -n/--dry-run flag to show what will happen and not actually execute.
 #
 # NOTE: This will currently fail on rewgs-arch, as I recently split that machine's config 
@@ -84,12 +81,7 @@ main() {
         fi
     fi
 
-    local src
-    if [[ -d "${host_dir}/laptop" ]]; then
-        src="${host_dir}/laptop"
-    else
-        src="${host_dir}"
-    fi
+    local src="${host_dir}"
 
     local dst="${HOME}/.config/waybar"
 
