@@ -11,7 +11,8 @@ dotfiles
     ├── config      -> The app's actual dotfiles/config files/etc.
     ├── dot.json    -> Describes the app for polka: where its per-host configs live, its theme files, etc.
     ├── README.md   -> Useful for
-    └── setup.sh    -> Symlinks dotfiles to where they need to be; usually ~/.config/${appName}.
+    └── scripts
+        └── setup.sh -> Symlinks dotfiles to where they need to be; usually ~/.config/${appName}.
 ```
 
 Most `config` directories are flat, but some are more complicated. For example, I've set up [`neovim`](./nvim) to choose its dotfiles by the current machine's `$HOST`.
@@ -105,7 +106,7 @@ Apps that aren't installed, or that don't have the requested theme, are skipped.
 **Setting up a host** (first time, or after pulling a change to polka's config format). These dotfiles pin the polka version they need (the [`polka/src`](./polka) submodule), and setup installs it:
 
 1. Pull these dotfiles.
-2. Run [`polka/setup.sh`](./polka/setup.sh). It links polka's config to `~/.config/polka`, then installs polka at the pinned version if it isn't installed. Polka already installed at another version is left alone; add `--reinstall` to replace it. This needs `git`, `go`, and `make`. See [`polka/README.md`](./polka/README.md) for the install methods.
+2. Run [`polka/scripts/setup.sh`](./polka/scripts/setup.sh). It links polka's config to `~/.config/polka`, then installs polka at the pinned version if it isn't installed. Polka already installed at another version is left alone; add `--reinstall` to replace it. This needs `git`, `go`, and `make`. See [`polka/README.md`](./polka/README.md) for the install methods.
 3. Run `polka theme set <theme>` the first time on a host; `polka theme apply` after that.
 4. Restart any open nvim sessions. Sessions started before the theme setup don't know about the new colorscheme plugin.
 

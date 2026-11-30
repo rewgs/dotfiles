@@ -129,7 +129,7 @@ tmux::symlink-dotfiles () {
 	)
 	# echo "Dotfiles: $DOTFILES"
 
-	local SETUP_SCRIPT=$(realpath "$DOTFILES/nvim/setup.sh")
+	local SETUP_SCRIPT=$(realpath "$DOTFILES/nvim/scripts/setup.sh")
 	# echo "Setup script: $SETUP_SCRIPT"
 
 	. "$SETUP_SCRIPT" "$DOTFILES"

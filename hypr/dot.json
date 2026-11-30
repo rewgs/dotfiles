@@ -3,7 +3,7 @@
     "exe": "Hyprland",
     "hosts": "config",
     "scripts": {
-        "setup": "setup.sh"
+        "setup": "scripts/setup.sh"
     },
     "theme": {
         "strategy": "link",

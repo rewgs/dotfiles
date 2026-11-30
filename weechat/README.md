@@ -1,10 +1,10 @@
 # weechat
 
-`config/` is symlinked to `~/.config/weechat` by [`setup.py`](./setup.py).
+`config/` is symlinked to `~/.config/weechat` by [`setup.py`](./scripts/setup.py).
 
 ## Themes
 
-Themes use WeeChat's own `/theme` command. The theme files are in [`config/themes/`](./config/themes/), WeeChat's themes folder, so `/theme list` shows them. `polka theme` joins the theme's layers into `config/themes/current.theme` (gitignored). It then runs [`theme-apply.sh`](./theme-apply.sh), which sends `/theme apply current` and `/save` to every running WeeChat through its FIFO, or uses a headless WeeChat if none is running. See [Themes](../README.md#themes) in the main README for how layers work.
+Themes use WeeChat's own `/theme` command. The theme files are in [`config/themes/`](./config/themes/), WeeChat's themes folder, so `/theme list` shows them. `polka theme` joins the theme's layers into `config/themes/current.theme` (gitignored). It then runs [`theme-apply.sh`](./scripts/theme-apply.sh), which sends `/theme apply current` and `/save` to every running WeeChat through its FIFO, or uses a headless WeeChat if none is running. See [Themes](../README.md#themes) in the main README for how layers work.
 
 WeeChat only takes xterm-256 color numbers, not hex, so each theme lists the nearest index to its palette's hex. Named colors (`red`, `cyan`, ...) aren't set by themes; they follow the terminal's theme.
 
