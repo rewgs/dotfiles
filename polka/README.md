@@ -1,6 +1,6 @@
 # polka
 
-Config for [polka](https://github.com/rewgs/polka), my dotfiles manager. [`setup.sh`](./scripts/setup.sh) symlinks `config/` to `~/.config/polka`, where polka reads [`config.json`](./config/config.json).
+Config for [polka](https://github.com/rewgs/polka), my dotfiles manager. [`setup.sh`](./scripts/setup.sh) symlinks [`polka.json`](./polka.json) to `~/.config/polka.json`, where polka reads it.
 
 - **`themes`**: the themes `polka theme` offers, in the order `toggle` and the theme menu use. An app has a theme if its base theme file exists (see the `theme` section of each app's `dot.json`); if it has neither the theme nor its `fallback`, it's left alone. A fallback doesn't need to be listed itself: `gruvbox` (only tmux has it) isn't offered on its own.
 - **`dotfiles`**: where these dotfiles are, for when `$DOTFILES` isn't set (e.g. when polka runs from an app launcher).

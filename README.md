@@ -6,7 +6,7 @@ Each application follows a similar structure:
 
 ```
 dotfiles
-├── polka           -> polka's own config, a dot like any other (linked to ~/.config/polka).
+├── polka           -> polka's own config, polka.json (linked to ~/.config/polka.json). Not a dot.
 └── app
     ├── config      -> The app's actual dotfiles/config files/etc.
     ├── dot.json    -> Describes the app for polka: where its per-host configs live, its theme files, etc.
@@ -90,8 +90,8 @@ Apps that aren't installed, or that don't have the requested theme, are skipped.
 ### Adding to it
 
 - **A tweak** (one color, in one part of one app): add the override file at the layer path above, containing only the keys you're changing, in the app's own syntax. Then `polka theme apply`.
-- **A new theme**: add it to the `themes` list in [`polka/config/config.json`](./polka/config/config.json), add a `base` file for it to each app that should have it (apps without one are left alone), then `polka theme set <name>`.
-- **A theme an app doesn't have**: a theme in [`polka/config/config.json`](./polka/config/config.json) can name a fallback. For example, tmux has no gruvbox-material theme, so `gruvbox-material` falls back to `gruvbox` there. `polka theme list` shows this as `tmux via gruvbox`.
+- **A new theme**: add it to the `themes` list in [`polka/polka.json`](./polka/polka.json), add a `base` file for it to each app that should have it (apps without one are left alone), then `polka theme set <name>`.
+- **A theme an app doesn't have**: a theme in [`polka/polka.json`](./polka/polka.json) can name a fallback. For example, tmux has no gruvbox-material theme, so `gruvbox-material` falls back to `gruvbox` there. `polka theme list` shows this as `tmux via gruvbox`.
 - **A new themable app**: give it a `theme` section in its `dot.json` (copy a similar app's) and make its config include the pointers.
 
 ### Hosts
@@ -106,7 +106,7 @@ Apps that aren't installed, or that don't have the requested theme, are skipped.
 **Setting up a host** (first time, or after pulling a change to polka's config format). These dotfiles pin the polka version they need (the [`polka/src`](./polka) submodule), and setup installs it:
 
 1. Pull these dotfiles.
-2. Run [`polka/scripts/setup.sh`](./polka/scripts/setup.sh). It links polka's config to `~/.config/polka`, then installs polka at the pinned version if it isn't installed. Polka already installed at another version is left alone; add `--reinstall` to replace it. This needs `git`, `go`, and `make`. See [`polka/README.md`](./polka/README.md) for the install methods.
+2. Run [`polka/scripts/setup.sh`](./polka/scripts/setup.sh). It links polka's config to `~/.config/polka.json`, then installs polka at the pinned version if it isn't installed. Polka already installed at another version is left alone; add `--reinstall` to replace it. This needs `git`, `go`, and `make`. See [`polka/README.md`](./polka/README.md) for the install methods.
 3. Run `polka theme set <theme>` the first time on a host; `polka theme apply` after that.
 4. Restart any open nvim sessions. Sessions started before the theme setup don't know about the new colorscheme plugin.
 

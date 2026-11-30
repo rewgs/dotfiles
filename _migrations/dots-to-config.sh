@@ -58,6 +58,7 @@ relink() {
     *) return ;;
     esac
     case "$rest/" in
+    /polka/dots/) return ;; # replaced by ~/.config/polka.json; see polka/scripts/setup.sh
     */dots/*) ;;
     *) return ;;
     esac
