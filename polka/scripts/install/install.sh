@@ -2,8 +2,8 @@
 #
 # Makes sure polka is installed, at the version these dotfiles pin.
 #
-# The pin is the commit the polka/src submodule points at (even when the submodule isn't
-# checked out). Every install method installs that commit unless --ref says otherwise.
+# The pin is the commit in polka/version. Every install method installs that commit unless
+# --ref says otherwise.
 #
 # What it does:
 #   - polka not found: install it.
@@ -29,13 +29,12 @@
 # Adding a method: create methods/<name>.sh defining two functions:
 #   method_check            exit status 0 if the method can run here; otherwise print why.
 #   method_install <commit> install polka at <commit> into $POLKA_BINDIR.
-# They can use: run (honors --dry-run), log, $DOTFILES, $SUBMODULE, $POLKA_REPO, $POLKA_BINDIR.
+# They can use: run (honors --dry-run), log, $POLKA_REPO, $POLKA_BINDIR.
 
 set -eu
 
 INSTALL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-DOTFILES="$(git -C "${INSTALL_DIR}" rev-parse --show-toplevel)"
-SUBMODULE="polka/src"
+VERSION_FILE="$(cd "${INSTALL_DIR}/../.." && pwd)/version"
 
 POLKA_BINDIR="${POLKA_BINDIR:-$HOME/.local/bin}"
 POLKA_REPO="${POLKA_REPO:-https://github.com/rewgs/polka.git}"
@@ -85,9 +84,10 @@ fi
 # shellcheck source=/dev/null
 source "${METHOD_FILE}"
 
-# The pinned commit: what the submodule points at in these dotfiles' index.
+# The pinned commit.
 pinned_commit() {
-    git -C "${DOTFILES}" ls-files -s "${SUBMODULE}" | awk '{print $2}'
+    [[ -f "${VERSION_FILE}" ]] || return 0
+    tr -d '[:space:]' < "${VERSION_FILE}"
 }
 
 # Resolves a branch/tag to a commit on POLKA_REPO; a hex string is taken as a commit.
@@ -124,7 +124,7 @@ if [[ -n "${REF}" ]]; then
     WANT_DESC="${REF} (${WANT:0:12})"
 else
     WANT="$(pinned_commit)"
-    [[ -n "${WANT}" ]] || die "no ${SUBMODULE} submodule in ${DOTFILES}; can't tell which polka to install"
+    [[ -n "${WANT}" ]] || die "${VERSION_FILE} is missing or empty; can't tell which polka to install"
     WANT_DESC="the pinned commit (${WANT:0:12})"
 fi
 

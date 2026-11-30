@@ -9,7 +9,7 @@ See [Themes](../README.md#themes) in the main README.
 
 ## Installing polka
 
-[`setup.sh`](./scripts/setup.sh) links the config, then runs [`install/install.sh`](./scripts/install/install.sh), which makes sure polka is installed **at the version these dotfiles pin**: the commit the [`src`](./src) submodule points at. It reads the pin from git, so it works even when the submodule isn't checked out.
+[`setup.sh`](./scripts/setup.sh) links the config, then runs [`install/install.sh`](./scripts/install/install.sh), which makes sure polka is installed **at the version these dotfiles pin**: the commit in [`version`](./version).
 
 | Situation | What happens |
 | --- | --- |
@@ -31,15 +31,14 @@ Environment: `POLKA_BINDIR` (default `~/.local/bin`), `POLKA_REPO` (default the 
 
 ### Methods
 
-Each method is one file in [`install/methods/`](./scripts/install/methods). All of them need `git`; the build ones also need `go` and `make`.
+Each method is one file in [`install/methods/`](./scripts/install/methods). `go-install` needs `go`; `clone` needs `git`, `go`, and `make`.
 
 Polka's repo is public, so no GitHub credentials are needed. `go-install` tries Go's public module proxy first; if that can't provide the commit yet (the proxy can lag a few minutes behind a push), it fetches straight from GitHub instead.
 
 | Method | How |
 | --- | --- |
-| `submodule` (default) | Checks out the `src` submodule at the pinned commit and runs `make install` there. |
 | `clone` | Clones polka into `$POLKA_SRC`, checks out the commit, and runs `make install`. Won't touch a checkout with uncommitted changes. |
-| `go-install` | `go install github.com/rewgs/polka/cmd/polka@<commit>`, with no checkout. |
+| `go-install` (default) | `go install github.com/rewgs/polka/cmd/polka@<commit>`, with no checkout. |
 
 To add a method (e.g. a package manager), add `install/methods/<name>.sh` defining:
 
@@ -53,8 +52,8 @@ See the header of [`install/install.sh`](./scripts/install/install.sh) for the h
 After pushing new polka commits:
 
 ```sh
-git -C polka/src fetch && git -C polka/src checkout <commit>
-git add polka/src && git commit -m "polka: bump to <commit>"
+git -C <polka checkout> rev-parse HEAD > polka/version
+git commit -m "polka: bump" polka/version
 ```
 
 The pinned commit has to be on GitHub, or other machines can't fetch it.

@@ -4,6 +4,3 @@
 [submodule "yazi/config/flavors/onedark.yazi"]
 	path = yazi/config/flavors/onedark.yazi
 	url = https://github.com/rewgs/onedark.yazi
-[submodule "polka/src"]
-	path = polka/src
-	url = https://github.com/rewgs/polka.git

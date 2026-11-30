@@ -103,10 +103,10 @@ Apps that aren't installed, or that don't have the requested theme, are skipped.
 | `rewgs-x2100`            | Done; not yet tested on the machine.                                                |
 | `rewgs-2021-macbook-air` | Not started (see TODO).                                                             |
 
-**Setting up a host** (first time, or after pulling a change to polka's config format). These dotfiles pin the polka version they need (the [`polka/src`](./polka) submodule), and setup installs it:
+**Setting up a host** (first time, or after pulling a change to polka's config format). These dotfiles pin the polka version they need (the commit in [`polka/version`](./polka/version)), and setup installs it:
 
 1. Pull these dotfiles.
-2. Run [`polka/scripts/setup.sh`](./polka/scripts/setup.sh). It links polka's config to `~/.config/polka.json`, then installs polka at the pinned version if it isn't installed. Polka already installed at another version is left alone; add `--reinstall` to replace it. This needs `git`, `go`, and `make`. See [`polka/README.md`](./polka/README.md) for the install methods.
+2. Run [`polka/scripts/setup.sh`](./polka/scripts/setup.sh). It links polka's config to `~/.config/polka.json`, then installs polka at the pinned version if it isn't installed. Polka already installed at another version is left alone; add `--reinstall` to replace it. This needs `go`. See [`polka/README.md`](./polka/README.md) for the install methods.
 3. Run `polka theme set <theme>` the first time on a host; `polka theme apply` after that.
 4. Restart any open nvim sessions. Sessions started before the theme setup don't know about the new colorscheme plugin.
 
