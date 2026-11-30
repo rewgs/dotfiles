@@ -100,23 +100,23 @@ Apps that aren't installed, or that don't have the requested theme, are skipped.
 | ------------------------ | ----------------------------------------------------------------------------------- |
 | `rewgs-x1c11`            | Done and tested.                                                                    |
 | `rewgs-arch`             | Done; not yet tested on the machine. Its waybar is left as-is (unused since wayle). |
-| `rewgs-x2100`            | Done; not yet tested on the machine.                                                |
+| `rewgs-x2100`            | Set up and working. Needs the `dots` to `config` migration (below).                 |
 | `rewgs-2021-macbook-air` | Not started (see TODO).                                                             |
 
 **Setting up a host** (first time, or after pulling a change to polka's config format). These dotfiles pin the polka version they need (the commit in [`polka/version`](./polka/version)), and setup installs it:
 
-1. Pull these dotfiles.
+1. Pull these dotfiles. If the machine was set up before `dots` directories were renamed to `config`, run [`_migrations/dots-to-config.sh`](./_migrations/dots-to-config.sh) right away (configs are broken until you do), and use `--reinstall` in the next step. If `polka/src` is left behind, delete it once you've checked there's no work of your own in it.
 2. Run [`polka/scripts/setup.sh`](./polka/scripts/setup.sh). It links polka's config to `~/.config/polka.json`, then installs polka at the pinned version if it isn't installed. Polka already installed at another version is left alone; add `--reinstall` to replace it. This needs `go`. See [`polka/README.md`](./polka/README.md) for the install methods.
 3. Run `polka theme set <theme>` the first time on a host; `polka theme apply` after that.
 4. Restart any open nvim sessions. Sessions started before the theme setup don't know about the new colorscheme plugin.
 
 If a host has no config of its own for an app, polka asks which host's config to use instead (as-is or as a copy). It remembers the answer in `~/.local/state/polka/hosts.json`.
 
-**Still to do:** `rewgs-arch` and `rewgs-x2100` need all four steps; nothing has been run there yet. `rewgs-2021-macbook-air` comes after its rollout (see TODO).
+**Still to do:** `rewgs-arch` needs all four steps; nothing has been run there yet. `rewgs-x2100` needs the migration. `rewgs-2021-macbook-air` comes after its rollout (see TODO).
 
 ### Known quirks
 
-- **weechat** has no include mechanism, and it saves its config into the tracked `weechat/config/*.conf` files. Switching themes therefore shows up as changes to those files. The committed values are onedark's, so on other themes they show as modified; don't commit those lines. See [`weechat/README.md`](./weechat/README.md#quirk-theme-switches-change-tracked-files) for which settings and how to commit around them.
+- **weechat** has no include mechanism, and it saves its config into the tracked `weechat/config/*.conf` files. Switching themes therefore shows up as changes to those files. On any theme but the one whose values are committed, they show as modified; don't commit those lines. See [`weechat/README.md`](./weechat/README.md#quirk-theme-switches-change-tracked-files) for which settings and how to commit around them.
 - **tmux servers that ran the old onedark plugin** keep its legacy `status-bg`/`status-fg` options until they exit. The theme files reset both, so the first switch cleans them up.
 
 ## Symlinks in git

@@ -18,12 +18,12 @@ WeeChat has no include mechanism, so there's nowhere to load colors from except 
 | `config/irc.conf` | `irc.color.reason_quit`, `topic_new`, `topic_old`, `list_buffer_line_selected_bg` |
 | `config/buflist.conf` | `buflist.format.buffer_current` (its background color) |
 
-The committed values are **onedark's**. So on onedark, these files are clean; on any other theme, they show as modified. That's expected, and not something to commit.
+The committed values are **gruvbox-material's**. So on gruvbox-material, these files have no theme changes; on any other theme, they show as modified. That's expected, and not something to commit.
 
 When committing other WeeChat changes:
 
 - **Stage selectively**, leaving the theme lines out: `git add -p weechat/config/`.
-- **Or switch to onedark first** (`polka theme set onedark`), so the theme values match what's committed, then commit as usual.
+- **Or switch to gruvbox-material first** (`polka theme set gruvbox-material`), so the theme values match what's committed, then commit as usual.
 - **Don't `git checkout` these files to clean them up while WeeChat is running.** WeeChat saves its in-memory settings on exit (`save_config_on_exit = on`), so the theme values come right back. If WeeChat isn't running, discarding them is fine; the next `polka theme apply` writes them again.
 
 Unrelated to themes: WeeChat also writes newly added default options into these files whenever it saves (e.g. after an upgrade). Those changes are fine to commit.
