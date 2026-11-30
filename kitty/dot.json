@@ -1,9 +1,8 @@
 {
+    "$schema": "https://raw.githubusercontent.com/rewgs/polka/main/schema/dot.schema.json",
     "name": "kitty",
     "hosts": "config",
-    "scripts": {
-        "setup": "scripts/setup.sh"
-    },
+    "config": "~/.config/kitty",
     "theme": {
         "strategy": "link",
         "layers": {

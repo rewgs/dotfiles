@@ -1,0 +1,9 @@
+{
+    "$schema": "https://raw.githubusercontent.com/rewgs/polka/main/schema/dot.schema.json",
+    "name": "bash",
+    "config": [
+        { "src": "bash_profile", "dst": "~/.bash_profile" },
+        { "src": "bashrc", "dst": "~/.bashrc" },
+        { "src": "inputrc", "dst": "~/.inputrc" }
+    ]
+}

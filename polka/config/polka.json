@@ -1,4 +1,5 @@
 {
+    "$schema": "https://raw.githubusercontent.com/rewgs/polka/main/schema/polka.schema.json",
     "dotfiles": "~/dotfiles",
     "install": { "method": "go-install" },
     "themes": [

@@ -1,0 +1,7 @@
+{
+    "$schema": "https://raw.githubusercontent.com/rewgs/polka/main/schema/dot.schema.json",
+    "name": "sh",
+    "config": [
+        { "src": "profile", "dst": "~/.profile" }
+    ]
+}

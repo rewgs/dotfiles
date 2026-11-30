@@ -9,7 +9,7 @@ dotfiles
 ├── polka           -> polka's own config, polka.json (linked to ~/.config/polka.json). Not a dot.
 └── app
     ├── config      -> The app's actual dotfiles/config files/etc.
-    ├── dot.json    -> Describes the app for polka: where its per-host configs live, its theme files, etc.
+    ├── dot.json    -> Describes the app for polka: where its config goes, its theme files, etc.
     ├── README.md   -> Useful for
     └── scripts
         └── setup.sh -> Symlinks dotfiles to where they need to be; usually ~/.config/${appName}.

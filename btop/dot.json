@@ -1,9 +1,11 @@
 {
+    "$schema": "https://raw.githubusercontent.com/rewgs/polka/main/schema/dot.schema.json",
     "name": "btop",
     "hosts": "config",
-    "scripts": {
-        "setup": "scripts/setup.sh"
-    },
+    "config": [
+        { "host": true, "src": "btop.conf", "dst": "~/.config/btop/btop.conf" },
+        { "src": "themes", "dst": "~/.config/btop/themes" }
+    ],
     "theme": {
         "strategy": "concat",
         "layers": {

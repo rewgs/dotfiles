@@ -1,10 +1,9 @@
 {
+    "$schema": "https://raw.githubusercontent.com/rewgs/polka/main/schema/dot.schema.json",
     "name": "hyprland",
     "exe": "Hyprland",
     "hosts": "config",
-    "scripts": {
-        "setup": "scripts/setup.sh"
-    },
+    "config": "~/.config/hypr",
     "theme": {
         "strategy": "link",
         "layers": {

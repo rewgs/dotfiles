@@ -1,0 +1,14 @@
+{
+    "$schema": "https://raw.githubusercontent.com/rewgs/polka/main/schema/dot.schema.json",
+    "name": "zsh",
+    "config": [
+        { "src": ".zshenv", "dst": "~/.zshenv" },
+        { "src": "conf", "dst": "~/.config/zsh" }
+    ],
+    "dependencies": [
+        { "git": "https://github.com/jimhester/per-directory-history", "dst": "~/src/zsh-plugins/per-directory-history" },
+        { "git": "https://github.com/zsh-users/zsh-completions", "dst": "~/src/zsh-plugins/zsh-completions" },
+        { "git": "https://github.com/quarticcat/zsh-smartcache", "dst": "~/src/zsh-plugins/zsh-smartcache" },
+        { "git": "https://github.com/zsh-users/zsh-syntax-highlighting", "dst": "~/src/zsh-plugins/zsh-syntax-highlighting" }
+    ]
+}
