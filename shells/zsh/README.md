@@ -1,8 +1,8 @@
 # zsh
 
-All files are located in the [`dots`](./dots) directory. 
+All files are located in the [`config`](./config) directory. 
 
-[`.zshenv`](./dots/.zshenv) sets environment variables, including `$ZDOTDIR`, to `XDG_CONFIG_DIR/zsh` (i.e. `~/.config/zsh`). The [`conf`](./dots/conf/) directory is symlinked to that.
+[`.zshenv`](./config/.zshenv) sets environment variables, including `$ZDOTDIR`, to `XDG_CONFIG_DIR/zsh` (i.e. `~/.config/zsh`). The [`conf`](./config/conf/) directory is symlinked to that.
 
 
 ## Applications and plugins

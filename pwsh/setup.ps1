@@ -1,12 +1,12 @@
 # Sets up PowerShell Core on Linux, macOS, or Windows.
 #
-# Symlinks the `dots` dir to the PowerShell config location:
+# Symlinks the `config` dir to the PowerShell config location:
 #   Windows: ~/Documents/PowerShell
 #   Unix:    ~/.config/powershell
 
 $_thisFile = $MyInvocation.MyCommand.Path
 $_thisDir = Split-Path -Parent $_thisFile
-$src = Join-Path -Path $_thisDir -ChildPath "dots"
+$src = Join-Path -Path $_thisDir -ChildPath "config"
 
 # $HOME is set on every platform in PowerShell Core; $env:HOMEPATH lacks the drive
 # letter and $env:USERPROFILE is Windows-only.
@@ -23,7 +23,7 @@ if (-not (Test-Path $dstParent)) {
 }
 
 # Remove anything already at $dst. Use -Force so a symlink is removed as a link
-# (without -Recurse following it into the target and deleting the real dots).
+# (without -Recurse following it into the target and deleting the real config).
 # Get-Item with -Force is needed to see existing symlinks/hidden items.
 $existing = Get-Item -Path $dst -Force -ErrorAction SilentlyContinue
 if ($null -ne $existing) {

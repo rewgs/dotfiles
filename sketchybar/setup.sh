@@ -1,3 +1,3 @@
 #!/bin/bash
 #
-# Symlinks `dots` dir to `~/.config/sketchybar`.
+# Symlinks `config` dir to `~/.config/sketchybar`.

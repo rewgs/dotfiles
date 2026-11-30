@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# Sets up zsh: symlinks .zshenv to $HOME and dots/conf to ~/.config/zsh, and
+# Sets up zsh: symlinks .zshenv to $HOME and config/conf to ~/.config/zsh, and
 # clones plugins to ~/src/zsh-plugins.
 # Run with -n/--dry-run flag to show what will happen and not actually execute.
 
@@ -40,7 +40,7 @@ setup_plugins() {
 
 setup_zshenv() {
     local src dst
-    src="$(dirname "$(realpath "${BASH_SOURCE[0]}")")/dots/.zshenv"
+    src="$(dirname "$(realpath "${BASH_SOURCE[0]}")")/config/.zshenv"
     dst="${HOME}/.zshenv"
 
     if [[ -f "${dst}" ]] || [[ -L "${dst}" ]]; then
@@ -59,7 +59,7 @@ setup_zshenv() {
 
 setup_conf() {
     local src dst
-    src="$(dirname "$(realpath "${BASH_SOURCE[0]}")")/dots/conf"
+    src="$(dirname "$(realpath "${BASH_SOURCE[0]}")")/config/conf"
     dst="${HOME}/.config/zsh"
 
     if [[ ! -d "$(dirname "${dst}")" ]]; then

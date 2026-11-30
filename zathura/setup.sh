@@ -1,5 +1,5 @@
 #!/bin/bash
 #
-# Symlinks `dots` to `~/.config/zathura`
+# Symlinks `config` to `~/.config/zathura`
 
 # TODO:

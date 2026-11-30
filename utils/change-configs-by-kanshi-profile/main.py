@@ -33,23 +33,23 @@ CONFIG: Path = __get_env_var_path("XDG_CONFIG_HOME")
 to_config: tuple[App, ...] = (
     App(
         name="fuzzel",
-        src=DOTFILES.joinpath("fuzzel", "dots"),
+        src=DOTFILES.joinpath("fuzzel", "config"),
         dst=CONFIG.joinpath("fuzzel", "fuzzel.ini"),
     ),
     App(
         name="hyprland",
-        src=DOTFILES.joinpath("hypr", "dots"),
-        dst=DOTFILES.joinpath("hypr", "dots", gethostname()),
+        src=DOTFILES.joinpath("hypr", "config"),
+        dst=DOTFILES.joinpath("hypr", "config", gethostname()),
     ),
     App(
         name="waybar",
-        src=DOTFILES.joinpath("waybar", "dots", "hyprland"),
+        src=DOTFILES.joinpath("waybar", "config", "hyprland"),
         dst=CONFIG.joinpath("waybar"),
     ),
     App(
         name="wezterm",
-        src=DOTFILES.joinpath("wezterm", "dots"),
-        dst=DOTFILES.joinpath("wezterm", "dots", gethostname()),
+        src=DOTFILES.joinpath("wezterm", "config"),
+        dst=DOTFILES.joinpath("wezterm", "config", gethostname()),
     ),
 )
 

@@ -1,8 +1,8 @@
 # Sets up neovim:
-# - Finds the subdirectory in dots/lua/machines that matches $env:COMPUTERNAME; prompts if not found,
+# - Finds the subdirectory in config/lua/machines that matches $env:COMPUTERNAME; prompts if not found,
 #   with an option to use an existing machine's config as-is or copy it to create a new one.
-# - Symlinks the dots dir to $env:LOCALAPPDATA\nvim.
-# - Symlinks the chosen dots/lua/machines/<hostname> dir to dots\lua\plugins\machine.
+# - Symlinks the config dir to $env:LOCALAPPDATA\nvim.
+# - Symlinks the chosen config/lua/machines/<hostname> dir to config\lua\plugins\machine.
 #
 # Run with -DryRun flag to show what will happen and not actually execute.
 
@@ -34,7 +34,7 @@ function Copy-MachineConfig {
 }
 
 function Main {
-    $dotsDir = Join-Path $PSScriptRoot "dots"
+    $dotsDir = Join-Path $PSScriptRoot "config"
     $machinesDir = Join-Path $dotsDir "lua\machines"
     $machineDir = Join-Path $machinesDir $env:COMPUTERNAME
 
@@ -85,7 +85,7 @@ function Main {
         }
     }
 
-    # Symlink dots/ to $env:LOCALAPPDATA\nvim
+    # Symlink config/ to $env:LOCALAPPDATA\nvim
     $dst = Join-Path $env:LOCALAPPDATA "nvim"
 
     $parent = Split-Path -Parent $dst
@@ -116,7 +116,7 @@ function Main {
         Write-Host "`t$dst"
     }
 
-    # Symlink machines/<hostname> to dots\lua\plugins\machine
+    # Symlink machines/<hostname> to config\lua\plugins\machine
     $machineLink = Join-Path $dotsDir "lua\plugins\machine"
 
     if (Test-Path $machineLink -PathType Any) {

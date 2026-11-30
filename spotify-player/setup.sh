@@ -1,3 +1,3 @@
 #!/bin/bash
 #
-# Symlinks dots to ~/.config/spotify-player
+# Symlinks config to ~/.config/spotify-player

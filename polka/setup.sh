@@ -1,7 +1,7 @@
 #!/bin/bash
 #
 # Sets up polka:
-# 1. Symlinks dots/ (polka's config) to ~/.config/polka (or $XDG_CONFIG_HOME/polka).
+# 1. Symlinks config/ (polka's config) to ~/.config/polka (or $XDG_CONFIG_HOME/polka).
 # 2. Makes sure polka itself is installed, at the version these dotfiles pin; see
 #    install/install.sh for how, and its options (--method, --ref, --reinstall, --check), which
 #    this passes along.
@@ -20,7 +20,7 @@ run() {
 
 main() {
     local src dst
-    src="$(dirname "$(realpath "${BASH_SOURCE[0]}")")/dots"
+    src="$(dirname "$(realpath "${BASH_SOURCE[0]}")")/config"
     dst="${XDG_CONFIG_HOME:-$HOME/.config}/polka"
 
     if [[ -L "${dst}" ]] || [[ -f "${dst}" ]]; then

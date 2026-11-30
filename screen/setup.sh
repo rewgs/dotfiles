@@ -1,3 +1,3 @@
 #!/bin/bash
 #
-# Symlinks `./dots/.screenrc` to `~/.screenrc`
+# Symlinks `./config/.screenrc` to `~/.screenrc`

@@ -1,3 +1,3 @@
 #!/bin/bash
 #
-# Symlinks `dots` to ~/.config/tofi
+# Symlinks `config` to ~/.config/tofi

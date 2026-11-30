@@ -1,1 +1,1 @@
-# symlinks dots/.taskrc to ~/.taskrc
+# symlinks config/.taskrc to ~/.taskrc

@@ -1,3 +1,3 @@
 #!/bin/bash
 #
-# Symlinks `dots` dir to `~/.config/rofi`.
+# Symlinks `config` dir to `~/.config/rofi`.

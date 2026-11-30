@@ -1,6 +1,6 @@
 # btop
 btop.log
-/btop/dots/btop.conf
+/btop/config/btop.conf
 
 # fish: written by the tools themselves (OrbStack, broot, fzf's installer)
 /fish/completions/docker.fish
@@ -10,20 +10,20 @@ btop.log
 /fish/functions/fzf_key_bindings.fish
 
 # halloy
-/halloy/dots/history/
-/halloy/dots/halloy.log
-/halloy/dots/window.json
-/halloy/dots/dashboard.json.gz
+/halloy/config/history/
+/halloy/config/halloy.log
+/halloy/config/window.json
+/halloy/config/dashboard.json.gz
 
 # hammerspoon: init.lua loads spoons from ~/src/Spoons/Spoons
-/hammerspoon/dots/Spoons
+/hammerspoon/config/Spoons
 
 # nushell
-/nushell/dots/history.txt
+/nushell/config/history.txt
 
 # nvim
 lazy-lock.json
-/nvim/dots/lua/plugins/machine
+/nvim/config/lua/plugins/machine
 
 # ruby
 .ruby-lsp
@@ -35,8 +35,8 @@ lazy-lock.json
 .zcompdump
 .zsh_history
 .zsh_sessions
-/zsh/dots/conf/.zcompdump
-/zsh/dots/conf/.zsh_history
-/zsh/dots/conf/.zsh_sessions
-/zsh/dots/conf/package.json
-/zsh/dots/conf/package-lock.json
+/zsh/config/conf/.zcompdump
+/zsh/config/conf/.zsh_history
+/zsh/config/conf/.zsh_sessions
+/zsh/config/conf/package.json
+/zsh/config/conf/package-lock.json

@@ -1,8 +1,8 @@
 #!/bin/sh
 #
-# Applies a WeeChat theme (dots/themes/<name>.theme) with WeeChat's own
+# Applies a WeeChat theme (config/themes/<name>.theme) with WeeChat's own
 # `/theme apply`, then saves. Run by `polka theme` as this dot's theme reload
-# command (see dot.json), after it builds dots/themes/current.theme.
+# command (see dot.json), after it builds config/themes/current.theme.
 #
 # - Running WeeChats get the commands through their FIFO (fifo plugin).
 # - If none is running, a headless WeeChat applies the theme, saves, and quits

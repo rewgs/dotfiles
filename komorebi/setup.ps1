@@ -1,4 +1,4 @@
-# Symlinks the files in `dots` to $Env:USERPROFILE:
-#   ./dots/komorebi.bar.json    -> ~/komorebi.bar.json
-#   ./dots/komorebi.json        -> ~/komorebi.json
+# Symlinks the files in `config` to $Env:USERPROFILE:
+#   ./config/komorebi.bar.json    -> ~/komorebi.bar.json
+#   ./config/komorebi.json        -> ~/komorebi.json
 

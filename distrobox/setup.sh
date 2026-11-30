@@ -3,7 +3,7 @@
 # Symlinks distrobox dotfiles.
 
 setup::main() {
-    local SRC="$(realpath $(dirname $BASH_SOURCE))/dots"
+    local SRC="$(realpath $(dirname $BASH_SOURCE))/config"
     local DST="$HOME/.config/distrobox"
 
     if [[ ! -d "$(dirname $DST)" ]]; then 

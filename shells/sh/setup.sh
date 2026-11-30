@@ -1,6 +1,6 @@
 #!/bin/sh
 #
-# Symlinks the files in dots dir to $HOME.
+# Symlinks the files in config dir to $HOME.
 # Run with -n/--dry-run flag to show what will happen and not actually execute.
 
 run() {
@@ -12,7 +12,7 @@ run() {
 }
 
 main() {
-    dots_dir="$(dirname "$(realpath "$0")")/dots"
+    dots_dir="$(dirname "$(realpath "$0")")/config"
 
     for file in "$dots_dir"/*; do
         src="$(realpath "$file")"

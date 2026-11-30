@@ -4,7 +4,7 @@ case $- in
     *) return ;;
 esac
 
-# Derive DOTFILES from this file's real path (shells/bash/dots/bashrc → 4 levels up)
+# Derive DOTFILES from this file's real path (shells/bash/config/bashrc → 4 levels up)
 _this="$(realpath "${BASH_SOURCE[0]}")"
 export DOTFILES="$(dirname "$(dirname "$(dirname "$(dirname "$_this")")")")"
 unset _this

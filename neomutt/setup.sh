@@ -3,7 +3,7 @@
 # Sets up neomutt dotfiles.
 
 neomutt-setup::main() {
-    local src="$(realpath $(dirname ${BASH_SOURCE}))/dots"
+    local src="$(realpath $(dirname ${BASH_SOURCE}))/config"
     local dst="$HOME/.config/neomutt"
 
     # echo "src: $src"

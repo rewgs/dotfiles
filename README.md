@@ -8,13 +8,13 @@ Each application follows a similar structure:
 dotfiles
 ├── polka           -> polka's own config, a dot like any other (linked to ~/.config/polka).
 └── app
-    ├── dots        -> The app's actual dotfiles/config files/etc.
+    ├── config      -> The app's actual dotfiles/config files/etc.
     ├── dot.json    -> Describes the app for polka: where its per-host configs live, its theme files, etc.
     ├── README.md   -> Useful for
     └── setup.sh    -> Symlinks dotfiles to where they need to be; usually ~/.config/${appName}.
 ```
 
-Most `dots` directories are flat, but some are more complicated. For example, I've set up [`neovim`](./nvim) to choose its dotfiles by the current machine's `$HOST`.
+Most `config` directories are flat, but some are more complicated. For example, I've set up [`neovim`](./nvim) to choose its dotfiles by the current machine's `$HOST`.
 
 [`polka`](https://github.com/rewgs/polka) is my dotfiles manager. It reads each app's `dot.json`. For now it handles theme switching (see [Themes](#themes)); it'll eventually replace the `setup.sh` scripts.
 
@@ -62,9 +62,9 @@ Each app's colors come from up to three **layers**, applied in order, so later l
 
 | Layer    | What it's for                | Where it lives (typically)                       |
 | -------- | ---------------------------- | ------------------------------------------------ |
-| `base`   | The theme itself.            | `app/dots/common/themes/<theme>.<ext>`           |
-| `common` | My tweaks, on every host.    | `app/dots/common/themes/overrides/<theme>.<ext>` |
-| `host`   | My tweaks, on one host only. | `app/dots/<host>/themes/overrides/<theme>.<ext>` |
+| `base`   | The theme itself.            | `app/config/common/themes/<theme>.<ext>`           |
+| `common` | My tweaks, on every host.    | `app/config/common/themes/overrides/<theme>.<ext>` |
+| `host`   | My tweaks, on one host only. | `app/config/<host>/themes/overrides/<theme>.<ext>` |
 
 Only `base` is required. The exact paths for each app are in the `theme` section of its `dot.json`.
 
@@ -77,20 +77,20 @@ The rule I've held every app to: **a theme is a file in the app's own config for
 | wezterm  | `common/theme.lua` merges the layers (Lua tables of config keys)                                              | automatic (watched files)                                                      |
 | tmux     | `source-file`; each theme sets the palette, styles, and status bar layout                                     | re-sources `tmux.conf` (so TPM plugins like continuum re-add themselves)       |
 | neovim   | `lua/core/theme.lua`: layers set the colorscheme, plugin options, and highlight overrides                     | every running nvim, over its socket                                            |
-| btop     | polka joins the layers into `dots/themes/current.theme` (gitignored)                                          | `SIGUSR2`                                                                      |
+| btop     | polka joins the layers into `config/themes/current.theme` (gitignored)                                          | `SIGUSR2`                                                                      |
 | wayle    | `imports`; the pointers are in a gitignored `current-theme/` next to the config, since wayle won't expand `~` | automatic                                                                      |
 | waybar   | `@import`, same gitignored `current-theme/`                                                                   | `SIGUSR2`                                                                      |
 | hyprland | `common/theme.lua` passes each layer (a table in `hl.config()`'s shape) to `hl.config()`                      | `hyprctl reload`                                                               |
 | fuzzel   | `include=`                                                                                                    | n/a (reads its config on each launch)                                          |
-| weechat  | WeeChat's own `/theme`: polka joins the layers into `dots/themes/current.theme`                               | `/theme apply current` over the FIFO, or a headless WeeChat if none is running |
+| weechat  | WeeChat's own `/theme`: polka joins the layers into `config/themes/current.theme`                               | `/theme apply current` over the FIFO, or a headless WeeChat if none is running |
 
 Apps that aren't installed, or that don't have the requested theme, are skipped.
 
 ### Adding to it
 
 - **A tweak** (one color, in one part of one app): add the override file at the layer path above, containing only the keys you're changing, in the app's own syntax. Then `polka theme apply`.
-- **A new theme**: add it to the `themes` list in [`polka/dots/config.json`](./polka/dots/config.json), add a `base` file for it to each app that should have it (apps without one are left alone), then `polka theme set <name>`.
-- **A theme an app doesn't have**: a theme in [`polka/dots/config.json`](./polka/dots/config.json) can name a fallback. For example, tmux has no gruvbox-material theme, so `gruvbox-material` falls back to `gruvbox` there. `polka theme list` shows this as `tmux via gruvbox`.
+- **A new theme**: add it to the `themes` list in [`polka/config/config.json`](./polka/config/config.json), add a `base` file for it to each app that should have it (apps without one are left alone), then `polka theme set <name>`.
+- **A theme an app doesn't have**: a theme in [`polka/config/config.json`](./polka/config/config.json) can name a fallback. For example, tmux has no gruvbox-material theme, so `gruvbox-material` falls back to `gruvbox` there. `polka theme list` shows this as `tmux via gruvbox`.
 - **A new themable app**: give it a `theme` section in its `dot.json` (copy a similar app's) and make its config include the pointers.
 
 ### Hosts
@@ -115,24 +115,23 @@ If a host has no config of its own for an app, polka asks which host's config to
 
 ### Known quirks
 
-- **weechat** has no include mechanism, and it saves its config into the tracked `weechat/dots/*.conf` files. Switching themes therefore shows up as changes to those files. The committed values are onedark's, so on other themes they show as modified; don't commit those lines. See [`weechat/README.md`](./weechat/README.md#quirk-theme-switches-change-tracked-files) for which settings and how to commit around them.
+- **weechat** has no include mechanism, and it saves its config into the tracked `weechat/config/*.conf` files. Switching themes therefore shows up as changes to those files. The committed values are onedark's, so on other themes they show as modified; don't commit those lines. See [`weechat/README.md`](./weechat/README.md#quirk-theme-switches-change-tracked-files) for which settings and how to commit around them.
 - **tmux servers that ran the old onedark plugin** keep its legacy `status-bg`/`status-fg` options until they exit. The theme files reset both, so the first switch cleans them up.
 
 ## Symlinks in git
 
-Only track a symlink if it's relative, stays inside this repo, and is the same on every machine (e.g. `hypr/dots/<host>/common -> ../common`). Anything machine-specific, or anything that picks between variants (like "which theme is active"), is created by a setup script or by polka, and is gitignored.
+Only track a symlink if it's relative, stays inside this repo, and is the same on every machine (e.g. `hypr/config/<host>/common -> ../common`). Anything machine-specific, or anything that picks between variants (like "which theme is active"), is created by a setup script or by polka, and is gitignored.
 
 ## TODO:
 
-- Rename all `dots` directories to `config`, and fix any paths/scripts/etc, as well as `polka`.
 - **Theme the MacBook (`rewgs-2021-macbook-air`).** Roll out the theme layers for kitty, ghostty, wezterm, tmux, btop, and neovim, as on the Linux hosts. Also add the three apps that only run there:
     - **iTerm2:** a dynamic profile (`~/Library/Application Support/iTerm2/DynamicProfiles/`), generated from the `.itermcolors` files in [`iTerm`](./iTerm). The tweaks would go in a child profile ("Dynamic Profile Parent Name"). iTerm reloads dynamic profiles on its own.
     - **halloy:** TOML can't repeat keys, so it would use polka's `copy` strategy (the last layer that exists wins outright), plus a Gruvbox Material theme from the Halloy theme gallery.
     - **alacritty:** `import` the pointers; it already live-reloads.
     - **Check after the first pull:** the symlink cleanup stopped tracking some links that only exist on the Mac, so pulling deletes them there (they stay ignored afterwards):
         - **fish completions/functions** from OrbStack, broot, and fzf (`fish/completions/{docker,kubectl,orbctl}.fish`, `fish/functions/{br,fzf_key_bindings}.fish`). They come back when each tool reinstalls them: OrbStack on launch, `broot --install`, and fzf's install script.
-        - **`hammerspoon/dots/Spoons`** (a link to `~/src/Spoons/Spoons`). It was judged redundant because `init.lua` already adds `~/src/Spoons/Spoons` to `package.path`, but that was based on a comment in `hammerspoon/setup.sh` and never tested on the Mac. Check that the spoons still load (e.g. window halves/thirds). If they don't, recreate the link: `ln -s ~/src/Spoons/Spoons ~/dotfiles/hammerspoon/dots/Spoons`.
-- `rewgs-x2100`: `tmux/dots/rewgs-x2100/tpm.conf` declares `set -g @plugins 'fmount/tmux-layout'` (plural `@plugins`), so TPM probably never loads that plugin. Fix it if the plugin is wanted.
+        - **`hammerspoon/config/Spoons`** (a link to `~/src/Spoons/Spoons`). It was judged redundant because `init.lua` already adds `~/src/Spoons/Spoons` to `package.path`, but that was based on a comment in `hammerspoon/setup.sh` and never tested on the Mac. Check that the spoons still load (e.g. window halves/thirds). If they don't, recreate the link: `ln -s ~/src/Spoons/Spoons ~/dotfiles/hammerspoon/config/Spoons`.
+- `rewgs-x2100`: `tmux/config/rewgs-x2100/tpm.conf` declares `set -g @plugins 'fmount/tmux-layout'` (plural `@plugins`), so TPM probably never loads that plugin. Fix it if the plugin is wanted.
 - **Undecided: switching themes from fuzzel with `the<TAB>gr<ENTER>`.**
     - **Today:** `the<ENTER>gr<ENTER>` works once the `theme` entry is fuzzel's top result for "the". Inside the theme menu, `gr<TAB>` already works.
     - **Why Tab doesn't open the menu:** fuzzel's Tab (`execute-or-next`) only runs an entry when exactly one matches. With `match-mode=fuzzy` (typo-tolerant), "the" matches dozens of apps, so Tab just moves down the list.

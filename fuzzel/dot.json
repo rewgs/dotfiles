@@ -1,15 +1,15 @@
 {
     "name": "fuzzel",
-    "hosts": "dots",
+    "hosts": "config",
     "scripts": {
         "setup": "setup.sh"
     },
     "theme": {
         "strategy": "link",
         "layers": {
-            "base": "dots/common/themes/{theme}.ini",
-            "common": "dots/common/themes/overrides/{theme}.ini",
-            "host": "dots/{host}/themes/overrides/{theme}.ini"
+            "base": "config/common/themes/{theme}.ini",
+            "common": "config/common/themes/overrides/{theme}.ini",
+            "host": "config/{host}/themes/overrides/{theme}.ini"
         },
         "target": "~/.local/state/polka/theme/fuzzel"
     }

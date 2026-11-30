@@ -1,3 +1,3 @@
 #!/bin/bash
 #
-# Symlinks the dots dir to ~/.config/niri
+# Symlinks the config dir to ~/.config/niri

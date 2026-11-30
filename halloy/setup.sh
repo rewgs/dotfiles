@@ -1,5 +1,5 @@
 #!/bin/bash
 #
-# Symlinks dots to:
+# Symlinks config to:
 # macOS: ~/Library/Application Support/halloy
 # Linux: ~/.config/halloy

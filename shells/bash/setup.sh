@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# Symlinks the files in dots dir to $HOME.
+# Symlinks the files in config dir to $HOME.
 # Run with -n/--dry-run flag to show what will happen and not actually execute.
 
 run() {
@@ -12,7 +12,7 @@ run() {
 }
 
 main() {
-    for file in "$(dirname "$(realpath "${BASH_SOURCE[0]}")")/dots"/*; do
+    for file in "$(dirname "$(realpath "${BASH_SOURCE[0]}")")/config"/*; do
         local src
         local dst
 

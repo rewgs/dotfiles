@@ -7,7 +7,7 @@
 setup-foot::main() {
     local this_file="$(realpath "$(dirname "${BASH_SOURCE}")")"
 
-    local src="${this_file}/dots/${HOSTNAME}"
+    local src="${this_file}/config/${HOSTNAME}"
     local dst="${HOME}/.config/foot"
 
     echo "$src"

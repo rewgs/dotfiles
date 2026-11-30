@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# Finds the subdirectory in dots that matches the current machine's $HOSTNAME; if not found, prompts the user which machine's config to use, with an option to copy it and create a new config for the current machine. Symlinks the matching subdirectory to ~/.config/kitty.
+# Finds the subdirectory in config that matches the current machine's $HOSTNAME; if not found, prompts the user which machine's config to use, with an option to copy it and create a new config for the current machine. Symlinks the matching subdirectory to ~/.config/kitty.
 #
 # Run with -n/--dry-run flag to show what will happen and not actually execute.
 
@@ -29,7 +29,7 @@ _kitty_tab_complete() {
 
 main() {
     local dots_dir
-    dots_dir="$(dirname "$(realpath "${BASH_SOURCE[0]}")")/dots"
+    dots_dir="$(dirname "$(realpath "${BASH_SOURCE[0]}")")/config"
 
     local host_dir="${dots_dir}/${HOSTNAME}"
 

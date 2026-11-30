@@ -1,10 +1,10 @@
 #!/bin/bash
 #
-# Symlinks `dots` dir to `~/.config/git`.
+# Symlinks `config` dir to `~/.config/git`.
 
 
 main() {
-    local src="$(realpath "$(dirname "$BASH_SOURCE")/dots")"
+    local src="$(realpath "$(dirname "$BASH_SOURCE")/config")"
     local dst="$HOME/.config/git"
 
     if [[ ! -d "$(dirname "$dst")" ]]; then

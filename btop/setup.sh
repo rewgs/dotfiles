@@ -2,8 +2,8 @@
 #
 # Sets up btop config for the current machine.
 #
-# - Machine-specific configs are stored in dots/<hostname>/btop.conf
-# - Themes are shared across all machines in dots/themes/
+# - Machine-specific configs are stored in config/<hostname>/btop.conf
+# - Themes are shared across all machines in config/themes/
 # - If no config exists for the current hostname, prompts the user to use or copy an existing one
 #
 # Run with -n/--dry-run flag to show what will happen without executing.
@@ -33,7 +33,7 @@ _btop_tab_complete() {
 
 main() {
     local dots_dir
-    dots_dir="$(dirname "$(realpath "${BASH_SOURCE[0]}")")/dots"
+    dots_dir="$(dirname "$(realpath "${BASH_SOURCE[0]}")")/config"
 
     local host_dir="${dots_dir}/${HOSTNAME}"
     local themes_dir="${dots_dir}/themes"

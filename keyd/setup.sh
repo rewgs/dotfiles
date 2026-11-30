@@ -1,3 +1,3 @@
 #!/bin/bash
 #
-# Symlinks dots/default.conf to /etc/keyd/default.conf
+# Symlinks config/default.conf to /etc/keyd/default.conf

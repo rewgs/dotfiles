@@ -1,3 +1,3 @@
 #!/bin/bash
 #
-# Symlinks `dots/pacman.conf` to `/etc/pacman.conf`.
+# Symlinks `config/pacman.conf` to `/etc/pacman.conf`.

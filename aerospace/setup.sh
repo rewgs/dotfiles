@@ -1,4 +1,4 @@
 #!/bin/bash
 #
-# Symlinks `dots` to ~/.config/aerospace
+# Symlinks `config` to ~/.config/aerospace
 # https://nikitabobko.github.io/AeroSpace/guide#config-location

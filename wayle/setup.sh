@@ -1,3 +1,3 @@
 #!/bin/bash
 #
-# Symlinks dots/$HOST to ~/.config/wayle
+# Symlinks config/$HOST to ~/.config/wayle

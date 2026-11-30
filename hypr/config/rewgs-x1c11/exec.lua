@@ -41,5 +41,5 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("swaybg --image ~/Pictures/wallpapers/dark_4k_denoised.png --mode fill")
 
 	-- random wallpaper using my script
-	-- hl.exec_cmd("swaybg --image \"$(python3 ~/dotfiles/hypr/dots/scripts/random-wallpaper.py)\" --mode fill")
+	-- hl.exec_cmd("swaybg --image \"$(python3 ~/dotfiles/hypr/config/scripts/random-wallpaper.py)\" --mode fill")
 end)

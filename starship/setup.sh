@@ -8,7 +8,7 @@ setup::main() {
     local dst_dir
     local dst
 
-    src="$(realpath "$(dirname "${BASH_SOURCE}")"/dots/starship.toml)"
+    src="$(realpath "$(dirname "${BASH_SOURCE}")"/config/starship.toml)"
     name="$(basename "$src")"
 
     dst_dir="${HOME}/.config"

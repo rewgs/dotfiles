@@ -1,10 +1,10 @@
 #!/bin/bash
 #
 # Sets up neovim:
-# - Finds the subdirectory in dots/lua/machines that matches $HOSTNAME; prompts if not found, with
+# - Finds the subdirectory in config/lua/machines that matches $HOSTNAME; prompts if not found, with
 #   an option to use an existing machine's config as-is or copy it to create a new one.
-# - Symlinks the dots dir to ~/.config/nvim.
-# - Symlinks the chosen dots/lua/machines/<hostname> dir to dots/lua/plugins/machine.
+# - Symlinks the config dir to ~/.config/nvim.
+# - Symlinks the chosen config/lua/machines/<hostname> dir to config/lua/plugins/machine.
 #
 # Run with -n/--dry-run flag to show what will happen and not actually execute.
 
@@ -35,7 +35,7 @@ main() {
     local script_dir
     script_dir="$(dirname "$(realpath "${BASH_SOURCE[0]}")")"
 
-    local dots_dir="${script_dir}/dots"
+    local dots_dir="${script_dir}/config"
     local machines_dir="${dots_dir}/lua/machines"
     local machine_dir="${machines_dir}/${HOSTNAME}"
 
@@ -82,7 +82,7 @@ main() {
         fi
     fi
 
-    # Symlink dots/ to ~/.config/nvim
+    # Symlink config/ to ~/.config/nvim
     local nvim_dst="${HOME}/.config/nvim"
 
     if [[ ! -d "$(dirname "${nvim_dst}")" ]]; then
@@ -105,7 +105,7 @@ main() {
         echo -e "\t${nvim_dst}"
     fi
 
-    # Symlink machines/<hostname> to dots/lua/plugins/machine
+    # Symlink machines/<hostname> to config/lua/plugins/machine
     local machine_link="${dots_dir}/lua/plugins/machine"
 
     if [[ -L "${machine_link}" ]] || [[ -f "${machine_link}" ]]; then

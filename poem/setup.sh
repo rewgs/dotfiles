@@ -1,8 +1,8 @@
 #!/bin/bash
 #
-# Symlinks dots dir to ~/.config/poem
+# Symlinks config dir to ~/.config/poem
 
-src="$(realpath $(dirname $BASH_SOURCE)/dots)"
+src="$(realpath $(dirname $BASH_SOURCE)/config)"
 dst="$HOME/.config/poem"
 
 if [[ -d "$dst" ]]; then

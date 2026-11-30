@@ -1,1 +1,1 @@
-# Symlinks `dots` to %appdata%/Roaming/nushell.
+# Symlinks `config` to %appdata%/Roaming/nushell.

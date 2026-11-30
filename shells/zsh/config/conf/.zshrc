@@ -51,12 +51,12 @@ get_dotfiles_path() {
         return 1
     fi
 
-    local dots="$(realpath "$(dirname "$conf")")"
-    if [[ "$(basename "$dots")" != "dots" ]]; then
+    local config="$(realpath "$(dirname "$conf")")"
+    if [[ "$(basename "$config")" != "config" ]]; then
         return 1
     fi
 
-    local zsh="$(dirname "$dots")"
+    local zsh="$(dirname "$config")"
     if [[ "$(basename "$zsh")" != "zsh" ]]; then
         return 1
     fi

@@ -1,3 +1,3 @@
 #!/bin/bash
 #
-# Symlinks `dots` dir to `~/.config/rio`.
+# Symlinks `config` dir to `~/.config/rio`.

@@ -1,16 +1,16 @@
 {
     "name": "hyprland",
     "exe": "Hyprland",
-    "hosts": "dots",
+    "hosts": "config",
     "scripts": {
         "setup": "setup.sh"
     },
     "theme": {
         "strategy": "link",
         "layers": {
-            "base": "dots/common/themes/settings/{theme}.lua",
-            "common": "dots/common/themes/overrides/{theme}.lua",
-            "host": "dots/{host}/themes/overrides/{theme}.lua"
+            "base": "config/common/themes/settings/{theme}.lua",
+            "common": "config/common/themes/overrides/{theme}.lua",
+            "host": "config/{host}/themes/overrides/{theme}.lua"
         },
         "target": "~/.local/state/polka/theme/hyprland",
         "reload": "hyprctl reload >/dev/null"

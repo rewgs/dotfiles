@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 #
-# Clones and installs any plugins, and symlinks dots dir to ~/.config/weechat.
+# Clones and installs any plugins, and symlinks config dir to ~/.config/weechat.
 
 from pathlib import Path
 # from urllib.parse import urlparse
@@ -24,7 +24,7 @@ class Weechat:
     """Weechat defines the application Weechat."""
     def __init__(self):
         self.config_dir: Path = Path(Path.home()).joinpath(".weechat")
-        self.dotfiles_src: Path = Path(__file__).parent.joinpath("dots")
+        self.dotfiles_src: Path = Path(__file__).parent.joinpath("config")
         self.dotfiles_dst: Path = Path(Path.home()).joinpath(".config", "weechat")
 
     @property

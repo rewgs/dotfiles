@@ -19,7 +19,7 @@ function symlink-dotfiles() {
 
 
 # Clones the Hammerspoon/Spoons repo to ~/src/Spoons and unzips the spoons we use into ~/src/Spoons/Spoons/. 
-# Hammerspoon finds them because dots/init.lua adds ~/src/Spoons/Spoons/?.spoon/init.lua to package.path.
+# Hammerspoon finds them because config/init.lua adds ~/src/Spoons/Spoons/?.spoon/init.lua to package.path.
 function spoons() {
     local src="$HOME/src"
 
@@ -28,7 +28,7 @@ function spoons() {
 
     # EmmyLua generates EmmyLua/lua-language-server annotations (autocomplete +
     # type hints in the editor) for Hammerspoon and every other spoon unzipped
-    # here. dots/.luarc.json points lua_ls at its annotations/ dir.
+    # here. config/.luarc.json points lua_ls at its annotations/ dir.
     local spoons=(
         "WindowHalfsAndThirds"
         "EmmyLua"
@@ -94,9 +94,9 @@ function spoons() {
 }
 
 main() {
-    local dots="$(realpath "$(dirname "$BASH_SOURCE")/dots")"
+    local config="$(realpath "$(dirname "$BASH_SOURCE")/config")"
 
     spoons
-    symlink-dotfiles "$dots"
+    symlink-dotfiles "$config"
 }
 main

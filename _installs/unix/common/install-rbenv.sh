@@ -103,7 +103,7 @@ main () {
     ~/.rbenv/bin/rbenv init
 
     # assuming that rbenv was installed to `~/.rbenv`
-    local DOTFILE="$DOTFILES/zsh/dots/conf/path.zsh"
+    local DOTFILE="$DOTFILES/zsh/config/conf/path.zsh"
     echo 'FPATH=~/.rbenv/completions:"$FPATH"' >> "$DOTFILE"
     echo 'autoload -U compinit' >> "$DOTFILE"
     echo 'compinit' >> "$DOTFILE"

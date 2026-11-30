@@ -1,16 +1,16 @@
 {
     "name": "wayle",
-    "hosts": "dots",
+    "hosts": "config",
     "scripts": {
         "setup": "setup.sh"
     },
     "theme": {
         "strategy": "link",
         "layers": {
-            "base": "dots/themes/{theme}.toml",
-            "common": "dots/themes/overrides/{theme}.toml",
-            "host": "dots/{host}/themes/overrides/{theme}.toml"
+            "base": "config/themes/{theme}.toml",
+            "common": "config/themes/overrides/{theme}.toml",
+            "host": "config/{host}/themes/overrides/{theme}.toml"
         },
-        "target": "dots/{host}/current-theme"
+        "target": "config/{host}/current-theme"
     }
 }

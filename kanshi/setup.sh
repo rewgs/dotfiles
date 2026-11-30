@@ -1,9 +1,9 @@
 #!/bin/bash
 #
-# Symlinks $DOTFILES/kanshi/dots to ~/.config/kanshi
+# Symlinks $DOTFILES/kanshi/config to ~/.config/kanshi
 
 setup-kanshi::main() {
-    local SRC="$(realpath $(dirname $BASH_SOURCE))/dots"
+    local SRC="$(realpath $(dirname $BASH_SOURCE))/config"
     local DST="$HOME/.config/kanshi"
 
     if [[ ! -d "$(dirname "$DST")" ]]; 

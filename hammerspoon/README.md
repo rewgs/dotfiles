@@ -15,7 +15,7 @@ More info [here](https://github.com/Hammerspoon/hammerspoon/blob/master/SPOONS.m
 
 ### Completions
 
-The [`.luarc.json`](./dots/.luarc.json) file can be copied to any Lua project and Hammerspoon completions will work via the EmmyLua Spoon.
+The [`.luarc.json`](./config/.luarc.json) file can be copied to any Lua project and Hammerspoon completions will work via the EmmyLua Spoon.
 
 The
 

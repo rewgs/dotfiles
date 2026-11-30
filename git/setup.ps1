@@ -3,13 +3,13 @@ On Windows, git looks for a global config file at ~/.gitconfig.
 However, it also respects the XDG Base Directory Specification (even on Windows),
 and thus will look in ~/.config/git for both config and ignore files.
 
-This script symlinks the dots dir to ~/.config/git, and _also_ symlinks ~/.config/git/config
+This script symlinks the config dir to ~/.config/git, and _also_ symlinks ~/.config/git/config
 to ~/.gitconfig just to cover our bases.
 #>
 
 $_thisFile = $MyInvocation.MyCommand.Path
 $_thisDir = Split-Path -Parent $_thisFile
-$src = Join-Path -Path $_thisDir -ChildPath "dots"
+$src = Join-Path -Path $_thisDir -ChildPath "config"
 $dst = Join-Path -Path $HOME -ChildPath ".config" -AdditionalChildPath "git"
 
 # Links $linkPath -> $targetPath, replacing whatever is already at $linkPath.
@@ -44,7 +44,7 @@ function Set-Link([string]$linkPath, [string]$targetPath, [string]$fallbackType)
     }
 }
 
-# ~/.config/git -> ./dots
+# ~/.config/git -> ./config
 Set-Link -linkPath $dst -targetPath $src -fallbackType "Junction"
 
 # ~/.gitconfig -> ~/.config/git/config

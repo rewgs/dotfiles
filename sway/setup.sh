@@ -6,7 +6,7 @@
 
 main() {
     local _THIS_DIR="$(realpath $(dirname "$BASH_SOURCE"))"
-    local SRC="$_THIS_DIR/dots"
+    local SRC="$_THIS_DIR/config"
     local DST="$HOME/.config/sway"
     local DST_DIR="$(realpath $(dirname "$DST"))"
 

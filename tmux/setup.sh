@@ -1,9 +1,9 @@
 #!/bin/bash
 #
 # Sets up tmux:
-# - Finds the subdirectory in dots that matches $HOSTNAME; prompts if not found.
+# - Finds the subdirectory in config that matches $HOSTNAME; prompts if not found.
 # - Creates ~/.config/tmux as a real directory and symlinks each item from the
-#   matching dots dir into it, keeping tpm plugin installs outside the dotfiles repo.
+#   matching config dir into it, keeping tpm plugin installs outside the dotfiles repo.
 # - Symlinks ~/.config/tmux/tmux.conf to ~/.tmux.conf.
 # - Clones tpm directly to ~/.tmux/plugins/tpm if not already present.
 #
@@ -153,7 +153,7 @@ setup_tpm() {
 
 main() {
     local dots_dir
-    dots_dir="$(dirname "$(realpath "${BASH_SOURCE[0]}")")/dots"
+    dots_dir="$(dirname "$(realpath "${BASH_SOURCE[0]}")")/config"
 
     setup_config "${dots_dir}"
     echo

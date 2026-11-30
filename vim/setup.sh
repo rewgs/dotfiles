@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# Symlinks dots/vimrc to ~/.vimrc.
+# Symlinks config/vimrc to ~/.vimrc.
 # Run with -n/--dry-run flag to show what will happen and not actually execute.
 
 run() {
@@ -13,7 +13,7 @@ run() {
 
 main() {
     local src dst
-    src="$(dirname "$(realpath "${BASH_SOURCE[0]}")")/dots/vimrc"
+    src="$(dirname "$(realpath "${BASH_SOURCE[0]}")")/config/vimrc"
     dst="${HOME}/.vimrc"
 
     if [[ -f "${dst}" ]] || [[ -L "${dst}" ]]; then

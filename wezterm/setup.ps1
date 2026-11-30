@@ -1,6 +1,6 @@
 function Symlink-Dotfiles([string]$thisFile) {
     $private:thisDir = Split-Path -Parent $thisFile
-    $private:src = Join-Path -Path $thisDir -ChildPath "dots"
+    $private:src = Join-Path -Path $thisDir -ChildPath "config"
     $private:dst = Join-Path -Path $env:HOMEPATH -ChildPath ".config" -AdditionalChildPath "wezterm"
 
     Write-Output "This file: $thisFile"

@@ -1,3 +1,3 @@
 #!/bin/bash
 #
-# Symlinks dots to ~/.irssi
+# Symlinks config to ~/.irssi

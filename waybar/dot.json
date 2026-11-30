@@ -1,17 +1,17 @@
 {
     "name": "waybar",
-    "hosts": "dots",
+    "hosts": "config",
     "scripts": {
         "setup": "setup.sh"
     },
     "theme": {
         "strategy": "link",
         "layers": {
-            "base": "dots/common/themes/{theme}.css",
-            "common": "dots/common/themes/overrides/{theme}.css",
-            "host": "dots/{host}/themes/overrides/{theme}.css"
+            "base": "config/common/themes/{theme}.css",
+            "common": "config/common/themes/overrides/{theme}.css",
+            "host": "config/{host}/themes/overrides/{theme}.css"
         },
-        "target": "dots/{host}/current-theme",
+        "target": "config/{host}/current-theme",
         "reload": "pkill -USR2 -x waybar; true"
     }
 }

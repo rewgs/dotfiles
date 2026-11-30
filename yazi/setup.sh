@@ -1,3 +1,3 @@
 #!/bin/bash
 #
-# Symlinks dots/$platform to ~/.config/yazi
+# Symlinks config/$platform to ~/.config/yazi

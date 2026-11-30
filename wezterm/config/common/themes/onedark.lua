@@ -1,5 +1,5 @@
 -- onedark
--- Same palette as kitty/dots/common/themes/onedark.conf so every terminal matches.
+-- Same palette as kitty/config/common/themes/onedark.conf so every terminal matches.
 return {
 	colors = {
 		foreground = "#abb2bf",

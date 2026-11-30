@@ -1,3 +1,3 @@
 #!/bin/bash
 #
-# Symlinks `dots` to ~/.config/helix
+# Symlinks `config` to ~/.config/helix

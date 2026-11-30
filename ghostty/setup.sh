@@ -1,3 +1,3 @@
 #!/bin/bash
 #
-# Symlinks `dots` dir to `~/.config/ghostty`.
+# Symlinks `config` dir to `~/.config/ghostty`.

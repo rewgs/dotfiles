@@ -1,9 +1,9 @@
 #!/bin/bash
 #
-# Symlinks `$DOTFILES/wezterm/dots` to `~/.config/wezterm`.
+# Symlinks `$DOTFILES/wezterm/config` to `~/.config/wezterm`.
 
 setup-wezterm::main() {
-    local src="$(realpath $(dirname $BASH_SOURCE))/dots"
+    local src="$(realpath $(dirname $BASH_SOURCE))/config"
     local dst="$HOME/.config/wezterm"
 
     if [[ ! -d "$(dirname "$dst")" ]]; then

@@ -1,9 +1,9 @@
 #Requires -Version 7.0
 #
 # Sets up psmux:
-# - Finds the subdirectory in dots that matches $env:COMPUTERNAME; prompts if not found.
+# - Finds the subdirectory in config that matches $env:COMPUTERNAME; prompts if not found.
 # - Creates $HOME\.config\tmux as a real directory and symlinks each item from the
-#   matching dots dir into it, keeping plugin installs outside the dotfiles repo.
+#   matching config dir into it, keeping plugin installs outside the dotfiles repo.
 # - Symlinks $HOME\.config\tmux\tmux.conf to $HOME\.tmux.conf.
 #
 # Plugins are managed via tmuxpanel (winget install marlocarlo.tmuxpanel).
@@ -115,6 +115,6 @@ if ($DryRun) {
     Write-Host "NOTE: This is a dry-run. No changes will be made."
 }
 
-$dotsDir = Resolve-Path (Join-Path $PSScriptRoot 'dots')
+$dotsDir = Resolve-Path (Join-Path $PSScriptRoot 'config')
 
 Setup-Config $dotsDir

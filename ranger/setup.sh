@@ -1,3 +1,3 @@
 #!/bin/bash
 #
-# Symlinks dots dir to ~/.config/ranger
+# Symlinks config dir to ~/.config/ranger

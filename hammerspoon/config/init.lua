@@ -17,7 +17,7 @@ package.path = package.path .. ";" .. spoons
 -- editors running lua-language-server get autocomplete and type hints. Load it
 -- before any pathwatcher (e.g. modules.reload) so regenerating annotations
 -- doesn't trigger a config-reload loop. Annotations are written to the spoon's
--- own annotations/ dir; dots/.luarc.json points lua_ls at it.
+-- own annotations/ dir; config/.luarc.json points lua_ls at it.
 -- hs.loadSpoon("EmmyLua")
 
 -- EmmyLua's generated annotations have two gaps: hs.lua lists hs.* functions but
