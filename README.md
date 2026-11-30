@@ -90,8 +90,8 @@ Apps that aren't installed, or that don't have the requested theme, are skipped.
 ### Adding to it
 
 - **A tweak** (one color, in one part of one app): add the override file at the layer path above, containing only the keys you're changing, in the app's own syntax. Then `polka theme apply`.
-- **A new theme**: add it to the `themes` list in [`polka/polka.json`](./polka/polka.json), add a `base` file for it to each app that should have it (apps without one are left alone), then `polka theme set <name>`.
-- **A theme an app doesn't have**: a theme in [`polka/polka.json`](./polka/polka.json) can name a fallback. For example, tmux has no gruvbox-material theme, so `gruvbox-material` falls back to `gruvbox` there. `polka theme list` shows this as `tmux via gruvbox`.
+- **A new theme**: add it to the `themes` list in [`polka/config/polka.json`](./polka/config/polka.json), add a `base` file for it to each app that should have it (apps without one are left alone), then `polka theme set <name>`.
+- **A theme an app doesn't have**: a theme in [`polka/config/polka.json`](./polka/config/polka.json) can name a fallback. For example, tmux has no gruvbox-material theme, so `gruvbox-material` falls back to `gruvbox` there. `polka theme list` shows this as `tmux via gruvbox`.
 - **A new themable app**: give it a `theme` section in its `dot.json` (copy a similar app's) and make its config include the pointers.
 
 ### Hosts
@@ -103,10 +103,10 @@ Apps that aren't installed, or that don't have the requested theme, are skipped.
 | `rewgs-x2100`            | Set up and working. Needs the `dots` to `config` migration (below).                 |
 | `rewgs-2021-macbook-air` | Not started (see TODO).                                                             |
 
-**Setting up a host** (first time, or after pulling a change to polka's config format). These dotfiles pin the polka version they need (the commit in [`polka/version`](./polka/version)), and setup installs it:
+**Setting up a host** (first time, or after pulling a change to polka's config format). Setup installs the latest polka:
 
 1. Pull these dotfiles. If the machine was set up before `dots` directories were renamed to `config`, run [`_migrations/dots-to-config.sh`](./_migrations/dots-to-config.sh) right away (configs are broken until you do), and use `--reinstall` in the next step. If `polka/src` is left behind, delete it once you've checked there's no work of your own in it.
-2. Run [`polka/scripts/setup.sh`](./polka/scripts/setup.sh). It links polka's config to `~/.config/polka.json`, then installs polka at the pinned version if it isn't installed. Polka already installed at another version is left alone; add `--reinstall` to replace it. This needs `go`. See [`polka/README.md`](./polka/README.md) for the install methods.
+2. Run [`polka/scripts/setup.sh`](./polka/scripts/setup.sh). It links polka's config to `~/.config/polka.json`, then installs the latest polka if it isn't installed. If an older one is, it says so and leaves it alone; add `--reinstall` to update it. This needs `git` and `go`. See [`polka/README.md`](./polka/README.md) for the install methods.
 3. Run `polka theme set <theme>` the first time on a host; `polka theme apply` after that.
 4. Restart any open nvim sessions. Sessions started before the theme setup don't know about the new colorscheme plugin.
 

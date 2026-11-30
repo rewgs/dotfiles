@@ -1,20 +1,17 @@
 #!/bin/bash
 #
-# Makes sure polka is installed, at the version these dotfiles pin.
-#
-# The pin is the commit in polka/version. Every install method installs that commit unless
-# --ref says otherwise.
+# Makes sure polka is installed, from the latest commit on its main branch (or --ref).
 #
 # What it does:
 #   - polka not found: install it.
-#   - polka found, built from the pinned commit: nothing.
+#   - polka found, built from that commit: nothing.
 #   - polka found, built from another commit (or unknown): report it and leave it alone, so a
-#     polka you built yourself is never overwritten. --reinstall installs the pinned version.
+#     polka you built yourself is never overwritten. --reinstall updates it.
 #
 # Usage: install.sh [options]
-#   --method <name>   how to install (default: $POLKA_INSTALL_METHOD, else the `method` file
-#                     next to this script). One of the files in methods/.
-#   --ref <ref>       install this branch, tag, or commit instead of the pinned commit.
+#   --method <name>   how to install (default: $POLKA_INSTALL_METHOD, else "install.method"
+#                     in config/polka.json). One of the files in methods/.
+#   --ref <ref>       install this branch, tag, or commit (default: main).
 #   --reinstall       install even if polka is already installed.
 #   --check           only report; exit 1 if polka is missing or not at the wanted commit.
 #   -n, --dry-run     show what would happen.
@@ -34,14 +31,14 @@
 set -eu
 
 INSTALL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-VERSION_FILE="$(cd "${INSTALL_DIR}/../.." && pwd)/version"
+CONFIG_FILE="$(cd "${INSTALL_DIR}/../.." && pwd)/config/polka.json"
 
 POLKA_BINDIR="${POLKA_BINDIR:-$HOME/.local/bin}"
 POLKA_REPO="${POLKA_REPO:-https://github.com/rewgs/polka.git}"
 POLKA_SRC="${POLKA_SRC:-$HOME/src/polka}"
 
 METHOD="${POLKA_INSTALL_METHOD:-}"
-REF=""
+REF="main"
 REINSTALL=false
 CHECK=false
 DRY_RUN=false
@@ -70,7 +67,10 @@ while [[ $# -gt 0 ]]; do
 done
 
 if [[ -z "${METHOD}" ]]; then
-    METHOD="$(tr -d '[:space:]' < "${INSTALL_DIR}/method")"
+    # Parsed with sed because nothing that reads JSON is sure to be installed yet.
+    METHOD="$(tr '\n' ' ' < "${CONFIG_FILE}" |
+        sed -nE 's/.*"install"[[:space:]]*:[[:space:]]*\{[^}]*"method"[[:space:]]*:[[:space:]]*"([^"]*)".*/\1/p')"
+    [[ -n "${METHOD}" ]] || die "no install.method in ${CONFIG_FILE}; set it there or use --method"
 fi
 METHOD_FILE="${INSTALL_DIR}/methods/${METHOD}.sh"
 if [[ ! -f "${METHOD_FILE}" ]]; then
@@ -84,21 +84,17 @@ fi
 # shellcheck source=/dev/null
 source "${METHOD_FILE}"
 
-# The pinned commit.
-pinned_commit() {
-    [[ -f "${VERSION_FILE}" ]] || return 0
-    tr -d '[:space:]' < "${VERSION_FILE}"
-}
-
-# Resolves a branch/tag to a commit on POLKA_REPO; a hex string is taken as a commit.
+# Resolves a branch or tag to a commit on POLKA_REPO; a hex string is taken as a commit. Prints
+# nothing if it can't (e.g. no network).
 resolve_ref() {
     local ref="$1" commit
     if [[ "${ref}" =~ ^[0-9a-f]{7,40}$ ]]; then
         echo "${ref}"
         return
     fi
-    commit="$(git ls-remote "${POLKA_REPO}" "${ref}" "refs/tags/${ref}^{}" | awk 'NR==1{print $1}')"
-    [[ -n "${commit}" ]] || die "can't find '${ref}' in ${POLKA_REPO}"
+    # Branches before tags; an annotated tag's commit (^{}) before the tag object itself.
+    commit="$(git ls-remote "${POLKA_REPO}" "refs/heads/${ref}" "refs/tags/${ref}" "refs/tags/${ref}^{}" |
+        awk '/refs\/heads\//{h=$1} /\^\{\}$/{p=$1} /refs\/tags\//&&!/\^\{\}$/{t=$1} END{print h?h:(p?p:t)}')" || return 0
     echo "${commit}"
 }
 
@@ -119,14 +115,17 @@ same_commit() {
     return 1
 }
 
-if [[ -n "${REF}" ]]; then
-    WANT="$(resolve_ref "${REF}")"
-    WANT_DESC="${REF} (${WANT:0:12})"
-else
-    WANT="$(pinned_commit)"
-    [[ -n "${WANT}" ]] || die "${VERSION_FILE} is missing or empty; can't tell which polka to install"
-    WANT_DESC="the pinned commit (${WANT:0:12})"
+command -v git > /dev/null 2>&1 || die "needs git, which isn't installed"
+WANT="$(resolve_ref "${REF}")"
+if [[ -z "${WANT}" ]]; then
+    # Being offline shouldn't fail setup on a machine that already has polka.
+    if ! $REINSTALL && ! $CHECK && command -v polka > /dev/null 2>&1; then
+        log "polka is installed; couldn't look up ${REF} in ${POLKA_REPO} to see if it's current."
+        exit 0
+    fi
+    die "can't find '${REF}' in ${POLKA_REPO} (no network?)"
 fi
+WANT_DESC="${REF} (${WANT:0:12})"
 
 if command -v polka > /dev/null 2>&1 || [[ -x "${POLKA_BINDIR}/polka" ]]; then
     HAVE="$(installed_commit)"
