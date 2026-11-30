@@ -125,6 +125,9 @@ Only track a symlink if it's relative, stays inside this repo, and is the same o
 
 ## TODO:
 
+- **Polka presets (next):** decide which presets `polka/config/polka.json` should have, including `default`.
+- **Run `polka setup` on the other machines**, starting with `rewgs-x2100`: pull, run `_migrations/dots-to-config.sh` if it hasn't been, then `polka/scripts/setup.sh --reinstall`, `polka setup --all -n` (check the plan), `polka setup --all`, and `polka theme apply`.
+- **Delete the old setup scripts** of the dots that have a `dot.json`, once `polka setup` has worked on another machine. Keep nvim's and wezterm's `setup.ps1` until it's been tried on Windows.
 - **Theme the MacBook (`rewgs-2021-macbook-air`).** Roll out the theme layers for kitty, ghostty, wezterm, tmux, btop, and neovim, as on the Linux hosts. Also add the three apps that only run there:
     - **iTerm2:** a dynamic profile (`~/Library/Application Support/iTerm2/DynamicProfiles/`), generated from the `.itermcolors` files in [`iTerm`](./iTerm). The tweaks would go in a child profile ("Dynamic Profile Parent Name"). iTerm reloads dynamic profiles on its own.
     - **halloy:** TOML can't repeat keys, so it would use polka's `copy` strategy (the last layer that exists wins outright), plus a Gruvbox Material theme from the Halloy theme gallery.
