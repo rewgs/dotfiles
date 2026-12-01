@@ -2,7 +2,9 @@
     "$schema": "https://raw.githubusercontent.com/rewgs/polka/main/schema/dot.schema.json",
     "name": "waybar",
     "hosts": "config",
-    "config": "~/.config/waybar",
+    "setup": {
+        "config": "~/.config/waybar"
+    },
     "theme": {
         "strategy": "link",
         "layers": {

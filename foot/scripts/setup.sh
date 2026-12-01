@@ -22,8 +22,11 @@ setup-foot::main() {
     fi
 
 
-    if [[ -f "$dst/foot.ini" ]] || [[ -L "$dst/foot.ini" ]]; then
-        rm -f "$dst/foot.ini"
+    if [[ -L "$dst/foot.ini" ]]; then
+        rm "$dst/foot.ini"
+    elif [[ -e "$dst/foot.ini" ]]; then
+        echo "$dst/foot.ini is in the way and isn't a symlink. Move it, then re-run." >&2
+        exit 1
     fi
 
     if [[ ! -L "$dst/foot.ini" ]]; then

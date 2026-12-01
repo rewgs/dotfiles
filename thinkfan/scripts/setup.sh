@@ -10,8 +10,11 @@ setup::main() {
         mkdir "$(dirname $DST)"
     fi
 
-    if [[ -d "$DST" ]] || [[ -L "$DST" ]]; then
-        sudo rm -rf "$DST"
+    if [[ -L "$DST" ]]; then
+        sudo rm "$DST"
+    elif [[ -e "$DST" ]]; then
+        echo "$DST is in the way and isn't a symlink. Move it, then re-run." >&2
+        exit 1
     fi
 
     if [[ ! -L "$DST" ]]; then

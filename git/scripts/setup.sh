@@ -11,8 +11,11 @@ main() {
         mkdir "$(dirname "$dst")"
     fi
 
-    if [[ -d "$dst" ]] || [[ -L "$dst" ]]; then 
-        rm -rf "$dst"
+    if [[ -L "$dst" ]]; then
+        rm "$dst"
+    elif [[ -e "$dst" ]]; then
+        echo "$dst is in the way and isn't a symlink. Move it, then re-run." >&2
+        exit 1
     fi
 
     if [[ ! -L "$dst" ]]; then

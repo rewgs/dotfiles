@@ -89,11 +89,11 @@ main() {
         run mkdir -p "$(dirname "${nvim_dst}")"
     fi
 
-    if [[ -L "${nvim_dst}" ]] || [[ -f "${nvim_dst}" ]]; then
+    if [[ -L "${nvim_dst}" ]]; then
         run rm "${nvim_dst}"
-    elif [[ -d "${nvim_dst}" ]]; then
-        echo "Warning: ${nvim_dst} is a real directory, not a symlink. Removing it."
-        run rm -rf "${nvim_dst}"
+    elif [[ -e "${nvim_dst}" ]]; then
+        echo "${nvim_dst} is in the way and isn't a symlink. Move it, then re-run." >&2
+        exit 1
     fi
 
     run ln -s "${dots_dir}" "${nvim_dst}"
@@ -108,11 +108,11 @@ main() {
     # Symlink machines/<hostname> to config/lua/plugins/machine
     local machine_link="${dots_dir}/lua/plugins/machine"
 
-    if [[ -L "${machine_link}" ]] || [[ -f "${machine_link}" ]]; then
+    if [[ -L "${machine_link}" ]]; then
         run rm "${machine_link}"
-    elif [[ -d "${machine_link}" ]] && [[ ! -L "${machine_link}" ]]; then
-        echo "Warning: ${machine_link} is a real directory. Removing it."
-        run rm -rf "${machine_link}"
+    elif [[ -e "${machine_link}" ]]; then
+        echo "${machine_link} is in the way and isn't a symlink. Move it, then re-run." >&2
+        exit 1
     fi
 
     run ln -s "${machine_dir}" "${machine_link}"

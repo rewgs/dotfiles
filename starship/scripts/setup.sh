@@ -18,8 +18,11 @@ setup::main() {
         mkdir -p "$dst_dir"
     fi
 
-    if [[ -f "$dst" ]] || [[ -L "$dst" ]]; then 
-        rm -f "$dst"
+    if [[ -L "$dst" ]]; then
+        rm "$dst"
+    elif [[ -e "$dst" ]]; then
+        echo "$dst is in the way and isn't a symlink. Move it, then re-run." >&2
+        exit 1
     fi
 
     if [[ ! -L "$dst" ]]; then 

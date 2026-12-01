@@ -2,7 +2,9 @@
     "$schema": "https://raw.githubusercontent.com/rewgs/polka/main/schema/dot.schema.json",
     "name": "ghostty",
     "hosts": "config",
-    "config": "~/.config/ghostty",
+    "setup": {
+        "config": "~/.config/ghostty"
+    },
     "theme": {
         "strategy": "link",
         "layers": {

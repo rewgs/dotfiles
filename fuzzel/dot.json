@@ -2,7 +2,9 @@
     "$schema": "https://raw.githubusercontent.com/rewgs/polka/main/schema/dot.schema.json",
     "name": "fuzzel",
     "hosts": "config",
-    "config": "~/.config/fuzzel",
+    "setup": {
+        "config": "~/.config/fuzzel"
+    },
     "theme": {
         "strategy": "link",
         "layers": {
@@ -10,6 +12,6 @@
             "common": "config/common/themes/overrides/{theme}.ini",
             "host": "config/{host}/themes/overrides/{theme}.ini"
         },
-        "target": "~/.local/state/polka/theme/fuzzel"
+        "target": "config/{host}/current-theme"
     }
 }

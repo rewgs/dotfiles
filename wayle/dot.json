@@ -2,7 +2,9 @@
     "$schema": "https://raw.githubusercontent.com/rewgs/polka/main/schema/dot.schema.json",
     "name": "wayle",
     "hosts": "config",
-    "config": "~/.config/wayle",
+    "setup": {
+        "config": "~/.config/wayle"
+    },
     "theme": {
         "strategy": "link",
         "layers": {

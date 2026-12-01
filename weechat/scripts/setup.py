@@ -50,11 +50,12 @@ class Weechat:
         return p
 
     def symlink_dotfiles(self) -> None:
-        if self.dotfiles_dst.exists():
-            # NOTE: The directory must be empty!
-            self.dotfiles_dst.rmdir() 
-        if not self.dotfiles_dst.is_symlink():
-            self.dotfiles_dst.symlink_to(self.dotfiles_src)
+        if self.dotfiles_dst.is_symlink():
+            self.dotfiles_dst.unlink()
+        elif self.dotfiles_dst.exists():
+            raise SystemExit(f"{self.dotfiles_dst} is in the way and isn't a symlink. Move it, then re-run.")
+        self.dotfiles_dst.parent.mkdir(parents=True, exist_ok=True)
+        self.dotfiles_dst.symlink_to(self.dotfiles_src)
 
 LOCAL_REPOS: Path = Path(Path.home()).joinpath("src")
 

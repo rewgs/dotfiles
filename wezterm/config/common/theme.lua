@@ -28,10 +28,28 @@ local function merge(dst, src)
 	return dst
 end
 
+-- Without polka (no base layer), onedark and its overrides from this repo.
+local function layer_paths()
+	local f = io.open(dir .. layers[1], "r")
+	if f then
+		f:close()
+		local paths = {}
+		for _, name in ipairs(layers) do
+			table.insert(paths, dir .. name)
+		end
+		return paths
+	end
+	local config = wezterm.config_dir .. "/"
+	return {
+		config .. "common/themes/onedark.lua",
+		config .. "common/themes/overrides/onedark.lua",
+		config .. wezterm.hostname() .. "/themes/overrides/onedark.lua",
+	}
+end
+
 function module.apply_to_config(config)
 	local result = {}
-	for _, name in ipairs(layers) do
-		local path = dir .. name
+	for _, path in ipairs(layer_paths()) do
 		local f = io.open(path, "r")
 		if f then
 			f:close()

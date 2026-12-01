@@ -7,11 +7,14 @@ function main {
     local src="$(realpath "$(dirname "${BASH_SOURCE}")/../config")"
     local dst="$HOME/.config/alacritty"
 
-    if [[ -d "$dst" ]]; then
-        rm -rf "$dst"
+    if [[ -L "$dst" ]]; then
+        rm "$dst"
+    elif [[ -e "$dst" ]]; then
+        echo "$dst is in the way and isn't a symlink. Move it, then re-run." >&2
+        exit 1
     fi
 
-    if [[ ! -d "$dst" ]]; then
+    if [[ ! -L "$dst" ]]; then
         ln -s "$src" "$dst"
     fi
 }

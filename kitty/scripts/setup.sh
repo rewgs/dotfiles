@@ -78,11 +78,11 @@ main() {
 
     local dst="${HOME}/.config/kitty"
 
-    if [[ -L "${dst}" ]] || [[ -f "${dst}" ]]; then
+    if [[ -L "${dst}" ]]; then
         run rm "${dst}"
-    elif [[ -d "${dst}" ]]; then
-        echo "Warning: ${dst} is a real directory, not a symlink. Removing it."
-        run rm -rf "${dst}"
+    elif [[ -e "${dst}" ]]; then
+        echo "${dst} is in the way and isn't a symlink. Move it, then re-run." >&2
+        exit 1
     fi
 
     run ln -s "${host_dir}" "${dst}"

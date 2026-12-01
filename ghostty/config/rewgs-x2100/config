@@ -73,6 +73,8 @@ keybind = alt+i=inspector:toggle
 #   base:   the theme itself (../common/themes/<theme>)
 #   common: tweaks shared by every host (../common/themes/overrides/<theme>)
 #   host:   tweaks for this host only (./themes/overrides/<theme>)
+# The default theme, so this config works without polka. If polka is used, its layers below win.
+config-file = ../common/themes/onedark
 config-file = ?~/.local/state/polka/theme/ghostty/base
 config-file = ?~/.local/state/polka/theme/ghostty/common
 config-file = ?~/.local/state/polka/theme/ghostty/host

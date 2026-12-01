@@ -13,9 +13,12 @@ main() {
     if [[ ! -d "$DST_DIR" ]]; then mkdir -p "$DST_DIR"; fi
 
     # The final ~/.config/sway needs to be a symlink. 
-    # A directory might already exist in its place. If so, delete it.
-    # This will also delete it if it's a symlink (pointing to a directory, which it is).
-    if [[ -d "$DST" ]]; then rm -rf "$DST"; fi
+    if [[ -L "$DST" ]]; then
+        rm "$DST"
+    elif [[ -e "$DST" ]]; then
+        echo "$DST is in the way and isn't a symlink. Move it, then re-run." >&2
+        exit 1
+    fi
 
     if [[ ! -L "$DST" ]]; then ln -s "$SRC" "$DST"; fi
 }

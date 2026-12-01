@@ -4,16 +4,36 @@
 -- (base, common, host); later layers win. A missing or empty layer is skipped.
 -- See lua/themes/onedark.lua for the layer format.
 --
+-- Without polka (no base layer), onedark and its overrides from this repo are used instead,
+-- unless the machine's own config already picked a colorscheme.
+--
 -- `polka theme` calls M.apply() in every running nvim to switch live.
 local M = {}
 
 local dir = vim.fn.expand("~/.local/state/polka/theme/nvim/")
 local layer_names = { "base.lua", "common.lua", "host.lua" }
 
+local function layer_paths()
+	if vim.uv.fs_stat(dir .. "base.lua") then
+		return vim.tbl_map(function(name)
+			return dir .. name
+		end, layer_names)
+	end
+	-- lazy.nvim sets habamax while it installs missing plugins; that's not the machine's choice.
+	if vim.g.colors_name and vim.g.colors_name ~= "habamax" then
+		return {}
+	end
+	local lua = vim.fn.stdpath("config") .. "/lua/"
+	return {
+		lua .. "themes/onedark.lua",
+		lua .. "themes/overrides/onedark.lua",
+		lua .. "plugins/machine/themes/overrides/onedark.lua",
+	}
+end
+
 local function load_layers()
 	local layers = {}
-	for _, name in ipairs(layer_names) do
-		local path = dir .. name
+	for _, path in ipairs(layer_paths()) do
 		if vim.uv.fs_stat(path) then
 			local ok, layer = pcall(dofile, path)
 			if not ok then

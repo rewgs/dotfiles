@@ -6,8 +6,11 @@ setup::main() {
     local SRC="$(realpath "$(dirname "${BASH_SOURCE}")/..")/config/phoenix.js"
     local DST="$HOME/.phoenix.js"
 
-    if [[ -f "$DST" ]]; then 
-        rm -f "$DST"; 
+    if [[ -L "$DST" ]]; then
+        rm "$DST"
+    elif [[ -e "$DST" ]]; then
+        echo "$DST is in the way and isn't a symlink. Move it, then re-run." >&2
+        exit 1
     fi
 
     if [[ ! -L "$DST" ]]; then

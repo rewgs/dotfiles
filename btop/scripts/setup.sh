@@ -92,25 +92,28 @@ main() {
 
     local dst="${HOME}/.config/btop"
 
-    # Remove existing btop config (symlink or directory)
+    # ~/.config/btop is a real directory with links inside it. An old link to the whole thing goes.
     if [[ -L "${dst}" ]]; then
         run rm "${dst}"
-    elif [[ -d "${dst}" ]]; then
-        echo "Warning: ${dst} is a real directory, not a symlink. Removing it."
-        run rm -rf "${dst}"
+    elif [[ -e "${dst}" && ! -d "${dst}" ]]; then
+        echo "${dst} is in the way and isn't a directory. Move it, then re-run." >&2
+        exit 1
     fi
-
-    # Create the btop config directory
     run mkdir -p "${dst}"
 
-    # Symlink the machine-specific config file
+    # The machine-specific config file, and the shared themes directory
     local config_src="${host_dir}/btop.conf"
     local config_dst="${dst}/btop.conf"
-    run ln -s "${config_src}" "${config_dst}"
-
-    # Symlink the shared themes directory
     local themes_dst="${dst}/themes"
-    run ln -s "${themes_dir}" "${themes_dst}"
+    local link
+    for link in "${config_dst}" "${themes_dst}"; do
+        if [[ -e "${link}" && ! -L "${link}" ]]; then
+            echo "${link} is in the way and isn't a symlink. Move it, then re-run." >&2
+            exit 1
+        fi
+    done
+    run ln -sfn "${config_src}" "${config_dst}"
+    run ln -sfn "${themes_dir}" "${themes_dst}"
 
     if ! $DRY_RUN; then
         echo "Setup complete:"
@@ -133,3 +136,7 @@ done
 $DRY_RUN && echo "NOTE: This is a dry-run. No changes will be made."
 
 main
+
+# The config needs theme files to be there.
+default_themes="$(dirname "$(dirname "$(dirname "$(realpath "${BASH_SOURCE[0]}")")")")/_scripts/default-themes.sh"
+if $DRY_RUN; then "${default_themes}" --dry-run; else "${default_themes}"; fi

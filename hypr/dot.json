@@ -3,7 +3,9 @@
     "name": "hyprland",
     "exe": "Hyprland",
     "hosts": "config",
-    "config": "~/.config/hypr",
+    "setup": {
+        "config": "~/.config/hypr"
+    },
     "theme": {
         "strategy": "link",
         "layers": {

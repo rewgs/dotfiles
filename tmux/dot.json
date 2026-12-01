@@ -2,13 +2,15 @@
     "$schema": "https://raw.githubusercontent.com/rewgs/polka/main/schema/dot.schema.json",
     "name": "tmux",
     "hosts": "config",
-    "config": [
-        { "host": true, "contents": true, "dst": "~/.config/tmux" },
-        { "host": true, "src": "tmux.conf", "dst": "~/.tmux.conf" }
-    ],
-    "dependencies": [
-        { "git": "https://github.com/tmux-plugins/tpm.git", "dst": "~/.tmux/plugins/tpm" }
-    ],
+    "setup": {
+        "config": [
+            { "host": true, "contents": true, "dst": "~/.config/tmux" },
+            { "host": true, "src": "tmux.conf", "dst": "~/.tmux.conf" }
+        ],
+        "dependencies": [
+            { "git": "https://github.com/tmux-plugins/tpm.git", "dst": "~/.tmux/plugins/tpm" }
+        ]
+    },
     "theme": {
         "strategy": "link",
         "layers": {

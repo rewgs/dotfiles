@@ -43,8 +43,11 @@ setup_zshenv() {
     src="$(dirname "$(dirname "$(realpath "${BASH_SOURCE[0]}")")")/config/.zshenv"
     dst="${HOME}/.zshenv"
 
-    if [[ -f "${dst}" ]] || [[ -L "${dst}" ]]; then
+    if [[ -L "${dst}" ]]; then
         run rm "${dst}"
+    elif [[ -e "${dst}" ]]; then
+        echo "${dst} is in the way and isn't a symlink. Move it, then re-run." >&2
+        exit 1
     fi
 
     run ln -s "${src}" "${dst}"
@@ -66,11 +69,11 @@ setup_conf() {
         run mkdir -p "$(dirname "${dst}")"
     fi
 
-    if [[ -L "${dst}" ]] || [[ -f "${dst}" ]]; then
+    if [[ -L "${dst}" ]]; then
         run rm "${dst}"
-    elif [[ -d "${dst}" ]]; then
-        echo "Warning: ${dst} is a real directory, not a symlink. Removing it."
-        run rm -rf "${dst}"
+    elif [[ -e "${dst}" ]]; then
+        echo "${dst} is in the way and isn't a symlink. Move it, then re-run." >&2
+        exit 1
     fi
 
     run ln -s "${src}" "${dst}"

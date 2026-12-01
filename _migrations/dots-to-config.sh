@@ -89,6 +89,9 @@ relink_under "$HOME/.local/state/polka" 4
 relink_under "$HOME/Library/Application Support" 2
 relink_under "$HOME/Documents" 2
 
+# Some configs need theme files to be there.
+$DRY_RUN || "$DOTFILES/_scripts/default-themes.sh"
+
 if [[ $problems -gt 0 ]]; then
     echo "Done, with $problems warning(s) above."
     exit 1

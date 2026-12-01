@@ -17,7 +17,13 @@ dotfiles
 
 Most `config` directories are flat, but some are more complicated. For example, I've set up [`neovim`](./nvim) to choose its dotfiles by the current machine's `$HOST`.
 
-[`polka`](https://github.com/rewgs/polka) is my dotfiles manager. It reads each app's `dot.json`. For now it handles theme switching (see [Themes](#themes)); it'll eventually replace the `setup.sh` scripts.
+## Setup
+
+Clone this repo to `~/dotfiles`, then run the `setup` script in the `scripts` directory of each app you want. That's all; nothing else needs to be installed. Scripts only replace symlinks: if a real file or directory is in the way, they stop and say so. Apps use the `onedark` theme.
+
+After pulling: run `_migrations/dots-to-config.sh` if the machine was set up before `dots` directories were renamed to `config`; otherwise `_scripts/default-themes.sh` (fuzzel, waybar, wayle, and btop need the theme files it makes). Re-run tmux's setup script if its host directory gained files.
+
+[`polka`](https://github.com/rewgs/polka) is my dotfiles manager. **It's optional:** it can set up the apps that have a `dot.json`, and it switches themes (see [Themes](#themes)), but everything has to work without it. `_scripts/check-without-polka.sh` checks that, in a sandbox; run it after changing a setup script or how a theme is loaded. An app's links are described in both its setup script and its `dot.json`, so change both.
 
 **shell:** [zsh](./zsh)
 
@@ -69,7 +75,7 @@ Each app's colors come from up to three **layers**, applied in order, so later l
 
 Only `base` is required. The exact paths for each app are in the `theme` section of its `dot.json`.
 
-The rule I've held every app to: **a theme is a file in the app's own config format, loaded through the app's own include/import/theme mechanism.** Nothing in an app's config knows about polka. Polka just points each layer at the right file and then runs the app's normal reload command. The pointers are symlinks in `~/.local/state/polka/theme/<app>/` (e.g. `base.conf`, `common.conf`, `host.conf`), and the app's config includes all three. A layer with no file points at an empty file, so the includes never break. That state is per machine and never in git.
+The rule I've held every app to: **a theme is a file in the app's own config format, loaded through the app's own include/import/theme mechanism.** The only thing in an app's config that's about polka is where the layers are, and it works without them (see [Without polka](#without-polka)). Polka just points each layer at the right file and then runs the app's normal reload command. The pointers are symlinks in `~/.local/state/polka/theme/<app>/` (e.g. `base.conf`, `common.conf`, `host.conf`), and the app's config includes all three. A layer with no file points at an empty file, so the includes never break. That state is per machine and never in git.
 
 | App      | How it loads the layers                                                                                       | Live reload                                                                    |
 | -------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
@@ -82,10 +88,21 @@ The rule I've held every app to: **a theme is a file in the app's own config for
 | wayle    | `imports`; the pointers are in a gitignored `current-theme/` next to the config, since wayle won't expand `~` | automatic                                                                      |
 | waybar   | `@import`, same gitignored `current-theme/`                                                                   | `SIGUSR2`                                                                      |
 | hyprland | `common/theme.lua` passes each layer (a table in `hl.config()`'s shape) to `hl.config()`                      | `hyprctl reload`                                                               |
-| fuzzel   | `include=`                                                                                                    | n/a (reads its config on each launch)                                          |
+| fuzzel   | `include=`, same gitignored `current-theme/`                                                                                                    | n/a (reads its config on each launch)                                          |
 | weechat  | WeeChat's own `/theme`: polka joins the layers into `config/themes/current.theme`                               | `/theme apply current` over the FIFO, or a headless WeeChat if none is running |
 
 Apps that aren't installed, or that don't have the requested theme, are skipped.
+
+### Without polka
+
+Every app falls back to `onedark`, with its overrides where the app can tell whether polka is in use:
+
+- **kitty, ghostty, tmux** load `onedark` first, so polka's layers win if they're there.
+- **neovim, hyprland, wezterm** use this repo's `onedark` layers if polka's base layer doesn't exist.
+- **fuzzel, waybar, wayle, btop** need the files to exist, so [`_scripts/default-themes.sh`](./_scripts/default-themes.sh) makes them. (wayle drops *every* import if one is missing.) Their setup scripts run it. It never changes ones that exist.
+- **weechat**: `onedark`'s colors are the ones committed in its config.
+
+The commit before any of this is tagged `pre-polka`.
 
 ### Adding to it
 
@@ -127,7 +144,6 @@ Only track a symlink if it's relative, stays inside this repo, and is the same o
 
 - **Polka presets (next):** decide which presets `polka/config/polka.json` should have, including `default`.
 - **Run `polka setup` on the other machines**, starting with `rewgs-x2100`: pull, run `_migrations/dots-to-config.sh` if it hasn't been, then `polka/scripts/setup.sh --reinstall`, `polka setup --all -n` (check the plan), `polka setup --all`, and `polka theme apply`.
-- **Delete the old setup scripts** of the dots that have a `dot.json`, once `polka setup` has worked on another machine. Keep nvim's and wezterm's `setup.ps1` until it's been tried on Windows.
 - **Theme the MacBook (`rewgs-2021-macbook-air`).** Roll out the theme layers for kitty, ghostty, wezterm, tmux, btop, and neovim, as on the Linux hosts. Also add the three apps that only run there:
     - **iTerm2:** a dynamic profile (`~/Library/Application Support/iTerm2/DynamicProfiles/`), generated from the `.itermcolors` files in [`iTerm`](./iTerm). The tweaks would go in a child profile ("Dynamic Profile Parent Name"). iTerm reloads dynamic profiles on its own.
     - **halloy:** TOML can't repeat keys, so it would use polka's `copy` strategy (the last layer that exists wins outright), plus a Gruvbox Material theme from the Halloy theme gallery.

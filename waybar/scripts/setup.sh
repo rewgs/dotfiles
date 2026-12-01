@@ -85,11 +85,11 @@ main() {
 
     local dst="${HOME}/.config/waybar"
 
-    if [[ -L "${dst}" ]] || [[ -f "${dst}" ]]; then
+    if [[ -L "${dst}" ]]; then
         run rm "${dst}"
-    elif [[ -d "${dst}" ]]; then
-        echo "Warning: ${dst} is a real directory, not a symlink. Removing it."
-        run rm -rf "${dst}"
+    elif [[ -e "${dst}" ]]; then
+        echo "${dst} is in the way and isn't a symlink. Move it, then re-run." >&2
+        exit 1
     fi
 
     run ln -s "${src}" "${dst}"
@@ -114,3 +114,7 @@ done
 $DRY_RUN && echo "NOTE: This is a dry-run. No changes will be made."
 
 main
+
+# The config needs theme files to be there.
+default_themes="$(dirname "$(dirname "$(dirname "$(realpath "${BASH_SOURCE[0]}")")")")/_scripts/default-themes.sh"
+if $DRY_RUN; then "${default_themes}" --dry-run; else "${default_themes}"; fi

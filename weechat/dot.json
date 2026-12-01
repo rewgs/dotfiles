@@ -1,7 +1,9 @@
 {
     "$schema": "https://raw.githubusercontent.com/rewgs/polka/main/schema/dot.schema.json",
     "name": "weechat",
-    "config": "~/.config/weechat",
+    "setup": {
+        "config": "~/.config/weechat"
+    },
     "theme": {
         "strategy": "concat",
         "layers": {

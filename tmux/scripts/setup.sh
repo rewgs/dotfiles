@@ -94,10 +94,11 @@ setup_config() {
         name="$(basename "${item}")"
         local dst="${config_dst}/${name}"
 
-        if [[ -L "${dst}" ]] || [[ -f "${dst}" ]]; then
+        if [[ -L "${dst}" ]]; then
             run rm "${dst}"
-        elif [[ -d "${dst}" ]]; then
-            run rm -rf "${dst}"
+        elif [[ -e "${dst}" ]]; then
+            echo "${dst} is in the way and isn't a symlink. Move it, then re-run." >&2
+            exit 1
         fi
 
         run ln -s "${item}" "${dst}"
@@ -112,8 +113,11 @@ setup_config() {
 
     local conf_dst="${HOME}/.tmux.conf"
 
-    if [[ -L "${conf_dst}" ]] || [[ -f "${conf_dst}" ]]; then
+    if [[ -L "${conf_dst}" ]]; then
         run rm "${conf_dst}"
+    elif [[ -e "${conf_dst}" ]]; then
+        echo "${conf_dst} is in the way and isn't a symlink. Move it, then re-run." >&2
+        exit 1
     fi
 
     run ln -s "${config_dst}/tmux.conf" "${conf_dst}"

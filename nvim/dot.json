@@ -3,19 +3,21 @@
     "name": "neovim",
     "exe": "nvim",
     "hosts": "config/lua/machines",
-    "config": {
-        "darwin": [
-            { "dst": "~/.config/nvim" },
-            { "host": true, "dst": "~/.config/nvim/lua/plugins/machine" }
-        ],
-        "linux": [
-            { "dst": "~/.config/nvim" },
-            { "host": true, "dst": "~/.config/nvim/lua/plugins/machine" }
-        ],
-        "windows": [
-            { "dst": "~/AppData/Local/nvim" },
-            { "host": true, "dst": "~/AppData/Local/nvim/lua/plugins/machine" }
-        ]
+    "setup": {
+        "config": {
+            "darwin": [
+                { "dst": "~/.config/nvim" },
+                { "host": true, "dst": "~/.config/nvim/lua/plugins/machine" }
+            ],
+            "linux": [
+                { "dst": "~/.config/nvim" },
+                { "host": true, "dst": "~/.config/nvim/lua/plugins/machine" }
+            ],
+            "windows": [
+                { "dst": "~/AppData/Local/nvim" },
+                { "host": true, "dst": "~/AppData/Local/nvim/lua/plugins/machine" }
+            ]
+        }
     },
     "theme": {
         "strategy": "link",
