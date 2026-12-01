@@ -143,6 +143,7 @@ Only track a symlink if it's relative, stays inside this repo, and is the same o
 ## TODO:
 
 - **Polka presets (next):** decide which presets `polka/config/polka.json` should have, including `default`.
+- **WeeChat: copy its config instead of linking it** (on hold), so theme switches stop changing tracked files. See [`weechat/README.md`](./weechat/README.md#planned-copy-the-config-instead-of-linking-it) for the plan.
 - **Update the other machines:** [`_migrations/README.md`](./_migrations/README.md) has the steps for each.
 - **Theme the MacBook (`rewgs-2021-macbook-air`).** Roll out the theme layers for kitty, ghostty, wezterm, tmux, btop, and neovim, as on the Linux hosts. Also add the three apps that only run there:
     - **iTerm2:** a dynamic profile (`~/Library/Application Support/iTerm2/DynamicProfiles/`), generated from the `.itermcolors` files in [`iTerm`](./iTerm). The tweaks would go in a child profile ("Dynamic Profile Parent Name"). iTerm reloads dynamic profiles on its own.
