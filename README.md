@@ -21,7 +21,7 @@ Most `config` directories are flat, but some are more complicated. For example, 
 
 Clone this repo to `~/dotfiles`, then run the `setup` script in the `scripts` directory of each app you want. That's all; nothing else needs to be installed. Scripts only replace symlinks: if a real file or directory is in the way, they stop and say so. Apps use the `onedark` theme.
 
-After pulling: run `_migrations/dots-to-config.sh` if the machine was set up before `dots` directories were renamed to `config`; otherwise `_scripts/default-themes.sh` (fuzzel, waybar, wayle, and btop need the theme files it makes). Re-run tmux's setup script if its host directory gained files.
+Updating a machine that was already set up: see [`_migrations/README.md`](./_migrations/README.md). In short, after pulling: run `_migrations/dots-to-config.sh` if the machine was set up before `dots` directories were renamed to `config`; otherwise `_scripts/default-themes.sh` (fuzzel, waybar, wayle, and btop need the theme files it makes). Re-run tmux's setup script if its host directory gained files.
 
 [`polka`](https://github.com/rewgs/polka) is my dotfiles manager. **It's optional:** it can set up the apps that have a `dot.json`, and it switches themes (see [Themes](#themes)), but everything has to work without it. `_scripts/check-without-polka.sh` checks that, in a sandbox; run it after changing a setup script or how a theme is loaded. An app's links are described in both its setup script and its `dot.json`, so change both.
 
@@ -116,7 +116,7 @@ The commit before any of this is tagged `pre-polka`.
 | Host                     | Status                                                                              |
 | ------------------------ | ----------------------------------------------------------------------------------- |
 | `rewgs-x1c11`            | Done and tested.                                                                    |
-| `rewgs-arch`             | Done; not yet tested on the machine. Its waybar is left as-is (unused since wayle). |
+| `rewgs-arch`             | Not using polka yet. Its waybar is left as-is (unused since wayle).                 |
 | `rewgs-x2100`            | Set up and working. Needs the `dots` to `config` migration (below).                 |
 | `rewgs-2021-macbook-air` | Not started (see TODO).                                                             |
 
@@ -129,7 +129,7 @@ The commit before any of this is tagged `pre-polka`.
 
 If a host has no config of its own for an app, polka asks which host's config to use instead (as-is or as a copy). It remembers the answer in `~/.local/state/polka/hosts.json`.
 
-**Still to do:** `rewgs-arch` needs all four steps; nothing has been run there yet. `rewgs-x2100` needs the migration. `rewgs-2021-macbook-air` comes after its rollout (see TODO).
+**Still to do:** see [`_migrations/README.md`](./_migrations/README.md) for what each machine needs next.
 
 ### Known quirks
 
@@ -143,7 +143,7 @@ Only track a symlink if it's relative, stays inside this repo, and is the same o
 ## TODO:
 
 - **Polka presets (next):** decide which presets `polka/config/polka.json` should have, including `default`.
-- **Run `polka setup` on the other machines**, starting with `rewgs-x2100`: pull, run `_migrations/dots-to-config.sh` if it hasn't been, then `polka/scripts/setup.sh --reinstall`, `polka setup --all -n` (check the plan), `polka setup --all`, and `polka theme apply`.
+- **Update the other machines:** [`_migrations/README.md`](./_migrations/README.md) has the steps for each.
 - **Theme the MacBook (`rewgs-2021-macbook-air`).** Roll out the theme layers for kitty, ghostty, wezterm, tmux, btop, and neovim, as on the Linux hosts. Also add the three apps that only run there:
     - **iTerm2:** a dynamic profile (`~/Library/Application Support/iTerm2/DynamicProfiles/`), generated from the `.itermcolors` files in [`iTerm`](./iTerm). The tweaks would go in a child profile ("Dynamic Profile Parent Name"). iTerm reloads dynamic profiles on its own.
     - **halloy:** TOML can't repeat keys, so it would use polka's `copy` strategy (the last layer that exists wins outright), plus a Gruvbox Material theme from the Halloy theme gallery.
