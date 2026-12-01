@@ -35,6 +35,16 @@ tmux/scripts/setup.sh               # links anything new in tmux's config
 
 ## With polka: `rewgs-x2100`
 
+**First, make WeeChat's tracked files clean,** or git will refuse to pull. Theme switches change them, and which theme's colors are committed depends on the commit you're on. Do this before pulling, with the polka that's already installed:
+
+1. Quit WeeChat, so it doesn't write the files again.
+2. `polka theme`: note the current theme, to go back to it afterwards.
+3. `git status weechat/`. If nothing's modified, skip to the commands below.
+4. Run `git merge-base --is-ancestor 71b0654 HEAD && echo gruvbox-material || echo onedark`, and `polka theme set` the theme it prints.
+5. `git status weechat/` again. Whatever is still modified is a real change of yours: commit it, or `git stash push weechat/`.
+
+Then:
+
 ```sh
 cd ~/dotfiles
 git pull --ff-only
@@ -43,7 +53,7 @@ _migrations/dots-to-config.sh            # safe to run again if it's been run be
 polka/scripts/setup.sh --reinstall       # the old polka can't read the new dot.json files
 polka setup --all -n                     # check the plan: nothing should say CONFLICT
 polka setup --all
-polka theme apply
+polka theme set <the theme you noted>
 ```
 
 - If `polka/src` is left behind (an old submodule), delete it after checking there's no work of yours in it.
