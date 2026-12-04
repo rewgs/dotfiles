@@ -6,13 +6,9 @@
         "config": "~/.config/kitty"
     },
     "theme": {
-        "strategy": "link",
-        "layers": {
-            "base": "config/common/themes/{theme}.conf",
-            "common": "config/common/themes/overrides/{theme}.conf",
-            "host": "config/{host}/themes/overrides/{theme}.conf"
-        },
-        "target": "~/.local/state/polka/theme/kitty",
-        "reload": "pkill -USR1 -x kitty; true"
+        "themes": {
+            "onedark": "One Dark",
+            "gruvbox-material": "Gruvbox Material Dark Hard"
+        }
     }
 }
