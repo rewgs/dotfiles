@@ -1,8 +1,0 @@
-sec.conf
-
-# Built by `polka theme` from the theme layers (see dot.json).
-config/themes/current.theme
-
-# Runtime files.
-config/weechat.log
-config/logs/
