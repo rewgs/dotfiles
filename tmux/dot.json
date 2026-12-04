@@ -12,13 +12,11 @@
         ]
     },
     "theme": {
-        "strategy": "link",
+        "strategy": "repoint",
         "layers": {
-            "base": "config/common/themes/{theme}.conf",
-            "common": "config/common/themes/overrides/{theme}.conf",
-            "host": "config/{host}/themes/overrides/{theme}.conf"
+            "base": "config/common/themes/{theme}.conf"
         },
-        "target": "~/.local/state/polka/theme/tmux",
-        "reload": "if tmux ls >/dev/null 2>&1; then tmux source-file ~/.config/tmux/tmux.conf; fi"
+        "target": "~/.config/tmux/theme.conf",
+        "reload": "scripts/reload-theme.sh"
     }
 }
