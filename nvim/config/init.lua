@@ -10,7 +10,6 @@
 --     require ('nvim-treesitter.install').compilers = { 'zig' }
 -- end
 
-
 require("core")
 require("plugins.lazy")
 
@@ -20,5 +19,5 @@ require("core.theme").apply()
 
 -- Uses clang and zig on Windows
 if vim.loop.os_uname().version:match("Windows") then
-    require('nvim-treesitter.install').compilers = { 'clang', 'zig' }
+	require("nvim-treesitter.install").compilers = { "clang", "zig" }
 end
